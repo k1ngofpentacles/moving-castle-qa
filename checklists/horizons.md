@@ -1,6 +1,6 @@
 # QA: Thaumic Horizons
 
-Chapter id `horizons`, 56 checks. In game this is the FTB Quests chapter **QA: Thaumic Horizons**; each check there has a green "Set up this check" line that builds its test site.
+Chapter id `horizons`, 58 checks. In game this is the FTB Quests chapter **QA: Thaumic Horizons**; each check there has a green "Set up this check" line that builds its test site.
 
 ## 1. Incubated egg
 
@@ -685,7 +685,23 @@ Check id: `horizons.planar_rift`
 
 <sub>Already covered by automated pack tests: `recipes_and_research_are_loaded`, `rift_numbers_are_the_originals`, `rift_grows_eats_and_collapses_on_time`, `hungry_rift_pulls_hurts_and_spares_creative_players`</sub>
 
-## 39. Vortex attenuators and nodes
+## 39. The hungry rift and claims (server switch)
+
+Check id: `horizons.rift_claims`
+
+**Steps**
+
+1. You stand beside a block of bedrock ringed with stone, with the ordinary Planar Vortex in slot 1. In a claimed or protected area (an FTB Chunks claim you do not own, or a protection mod's region) place it and back away about ten blocks for twenty seconds.
+2. Look at the bedrock, the stone beside it and the claimed blocks. Then set unrestrictedRiftEating = true in serverconfig/thaumichorizons-server.toml, restart the world, and repeat.
+
+**Expect**
+
+- [ ] With the switch off (the default) the bedrock and the claimed or protected blocks are left standing and the soft stone beside the bedrock is eaten; the rift never loads or eats into unloaded chunks.
+- [ ] With unrestrictedRiftEating = true the rift eats as in the original: the bedrock and the claimed blocks go too, nothing can stop it.
+
+<sub>Already covered by automated pack tests: `vetoed_break_is_spared`, `bedrock_is_spared`, `switch_restores_original_eating`</sub>
+
+## 40. Vortex attenuators and nodes
 
 Check id: `horizons.attenuators`
 
@@ -704,7 +720,7 @@ Check id: `horizons.attenuators`
 
 <sub>Already covered by automated pack tests: `six_attenuators_hold_a_rift_stable`, `dispatcher_claims_items_only_when_stable`, `wand_click_pops_stored_items_one_at_a_time`, `attenuator_holds_a_hungry_node_normal_and_gives_it_back`</sub>
 
-## 40. Transduction Amplifier and the fourth amplifier
+## 41. Transduction Amplifier and the fourth amplifier
 
 Check id: `horizons.amplifier`
 
@@ -723,7 +739,7 @@ Check id: `horizons.amplifier`
 
 <sub>Already covered by automated pack tests: `amplifier_boost_follows_the_signal_and_the_block`, `fourth_amplifier_makes_the_rift_with_the_compound_aspects`</sub>
 
-## 41. Wisp essence
+## 42. Wisp essence
 
 Check id: `horizons.wisp_essence`
 
@@ -741,7 +757,7 @@ Check id: `horizons.wisp_essence`
 
 <sub>Already covered by automated pack tests: `a_wisp_drops_wisp_essence_of_its_aspect`, `wisp_essence_is_tagged_and_the_conduit_and_shard_take_it`, `ethereal_shard_capacity_tapping_and_drops`</sub>
 
-## 42. Wisp swarm from salis mundus
+## 43. Wisp swarm from salis mundus
 
 Check id: `horizons.wisp_swarm`
 
@@ -758,7 +774,7 @@ Check id: `horizons.wisp_swarm`
 
 <sub>Already covered by automated pack tests: `salis_mundus_makes_one_to_four_wisps_per_grain_of_the_rifts_aspects`, `the_wisp_cap_pauses_the_salt`</sub>
 
-## 43. Making a pocket plane and walking in and out
+## 44. Making a pocket plane and walking in and out
 
 Check id: `horizons.planar_theory`
 
@@ -785,7 +801,7 @@ Check id: `horizons.planar_theory`
 
 <sub>Already covered by automated pack tests: `pearl_handler_claims_only_the_pearl_and_waits_for_the_dimension`, `record_codec_and_saved_data_round_trip`, `transfer_targets_and_safe_exit`, `paint_shell_pad_and_nothing_outside_the_radius`, `paint_is_deterministic_by_seed_and_independent_of_order`, `weight_table_is_valid_and_feeds_the_formulas`</sub>
 
-## 44. The plane's world and blocks
+## 45. The plane's world and blocks
 
 Check id: `horizons.plane_world`
 
@@ -808,7 +824,7 @@ Check id: `horizons.plane_world`
 
 <sub>Already covered by automated pack tests: `dimension_jsons_parse_against_the_registries`, `every_block_the_generator_can_place_exists`, `radius_colour_noise_life_biome_are_the_originals`, `layer_stack_of_the_three_recipes`, `paint_is_deterministic_by_seed_and_independent_of_order`, `creature_points_are_capped_and_inside_the_plane`, `qa_presets_make_ordinary_planes`</sub>
 
-## 45. The plane's features, crystals and potion effects
+## 46. The plane's features, crystals and potion effects
 
 Check id: `horizons.plane_features`
 
@@ -838,7 +854,7 @@ Check id: `horizons.plane_features`
 
 <sub>Already covered by automated pack tests: `block_drops_and_the_flesh_fix`, `spikes_hurt_mount_on_any_solid_side_and_dust_drags`, `features_follow_their_drivers_in_the_three_recipes`, `nothing_lands_near_the_pad_or_at_the_shell`, `fossils_follow_their_chance_and_stay_inside_the_shell`, `ravines_cut_the_ground_and_lake_floors_get_features`, `features_are_deterministic_and_paint_into_chunks`, `effects_rule_speed_two_with_motion_and_travel`</sub>
 
-## 46. Meat and Mercurial Slimes
+## 47. Meat and Mercurial Slimes
 
 Check id: `horizons.slimes`
 
@@ -855,7 +871,7 @@ Check id: `horizons.slimes`
 
 <sub>Already covered by automated pack tests: `slimes_split_without_drops_and_the_plan_spawns_them`</sub>
 
-## 47. Planar clouds and their rain: looks and weather sync
+## 48. Planar clouds and their rain: looks and weather sync
 
 Check id: `horizons.clouds_look`
 
@@ -883,7 +899,7 @@ Check id: `horizons.clouds_look`
 
 <sub>Already covered by automated pack tests: `clouds_paint_into_air_only_and_are_registered_blocks`, `contact_fire_acid_and_spore_cows`, `cloud_kinds_follow_the_three_recipes`, `bodies_count_altitude_and_shell`, `the_controller_runs_only_while_it_rains`</sub>
 
-## 48. What clouds do and shed
+## 49. What clouds do and shed
 
 Check id: `horizons.clouds_effects`
 
@@ -903,7 +919,7 @@ Check id: `horizons.clouds_effects`
 
 <sub>Already covered by automated pack tests: `default_clouds_wet_farmland_fill_cauldrons_and_put_out_fire`, `plasma_and_alloy_melt_acid_dissolves`, `contact_fire_acid_and_spore_cows`, `drops_spores_bolts_and_the_animus_golem`, `spore_clouds_plant_the_blocks_below`, `drop_timers_tables_and_columns`</sub>
 
-## 49. Lifting a cloud with a wand
+## 50. Lifting a cloud with a wand
 
 Check id: `horizons.cloud_pickup`
 
@@ -919,7 +935,7 @@ Check id: `horizons.cloud_pickup`
 
 <sub>Already covered by automated pack tests: `the_wand_lifts_a_cloud_for_100_aer_once_the_research_is_done`, `picking_up_a_cloud_item_unlocks_the_research`</sub>
 
-## 50. Keystone, frame and opening a gateway
+## 51. Keystone, frame and opening a gateway
 
 Check id: `horizons.gateway_open`
 
@@ -948,7 +964,7 @@ Check id: `horizons.gateway_open`
 
 <sub>Already covered by automated pack tests: `imprint_accepts_only_a_planes_exit_vortex`, `the_plane_key_round_trips_and_names_the_stack`, `frame_x_aligned_is_recognised_and_one_wrong_block_fails`, `frame_z_aligned_is_recognised`, `the_keystone_goes_in_comes_out_and_drops_when_the_receptacle_breaks`, `the_research_entry_and_recipes_are_in_the_jar`, `the_cost_is_250_of_every_primal_and_a_short_wand_loses_nothing`, `converting_and_closing_replace_every_cell`, `a_gateway_with_no_plane_loaded_changes_nothing_and_costs_nothing`</sub>
 
-## 51. Walking through, four gateways, closing and a second player
+## 52. Walking through, four gateways, closing and a second player
 
 Check id: `horizons.gateway_use`
 
@@ -977,7 +993,7 @@ Check id: `horizons.gateway_use`
 
 <sub>Already covered by automated pack tests: `plane_side_portals_sit_on_the_matching_side_with_boundary_behind`, `four_slots_open_and_the_fifth_is_refused`, `breaking_a_frame_block_closes_the_gateway`, `a_stale_slot_is_not_live`, `the_plane_key_round_trips_and_names_the_stack`</sub>
 
-## 52. Void putty out of a rift, and a repair
+## 53. Void putty out of a rift, and a repair
 
 Check id: `horizons.void_putty`
 
@@ -995,7 +1011,7 @@ Check id: `horizons.void_putty`
 
 <sub>Already covered by automated pack tests: `void_ingots_become_stored_putty_popped_one_stack_per_click`, `putty_repair_matches_one_damaged_item_plus_putty_only`, `research_recipes_and_tag_are_in_the_jar`</sub>
 
-## 53. Balanced Crystal Cluster
+## 54. Balanced Crystal Cluster
 
 Check id: `horizons.balanced_crystal_cluster`
 
@@ -1013,7 +1029,7 @@ Check id: `horizons.balanced_crystal_cluster`
 
 <sub>Already covered by automated pack tests: `balanced_cluster_block_item_tags_light_and_drops`, `balanced_cluster_infusion_recipe`, `crystal_wand_recipe_takes_the_balanced_cluster_tag`</sub>
 
-## 54. Crystalline wand
+## 55. Crystalline wand
 
 Check id: `horizons.crystal_wand`
 
@@ -1032,7 +1048,7 @@ Check id: `horizons.crystal_wand`
 
 <sub>Already covered by automated pack tests: `an_inert_wand_comes_back_as_a_crystalline_wand_with_250_of_each_primal`, `crystal_wand_store_ignores_increases_and_applies_decreases`</sub>
 
-## 55. Voidling: follows, warns and turns guardian
+## 56. Voidling: follows, warns and turns guardian
 
 Check id: `horizons.voidling`
 
@@ -1056,7 +1072,7 @@ Check id: `horizons.voidling`
 
 <sub>Already covered by automated pack tests: `golem_powder_makes_a_voidling_for_its_thrower_and_a_stranger_powder_is_left`, `a_hungry_rift_leaves_a_voidling_alone_and_pulls_a_normal_golem`, `a_voidling_follows_from_sixteen_blocks`, `voidling_counter_is_a_step_function_of_age_and_roll`, `voidling_turns_into_a_guardian_on_the_fourth_step_and_saves_its_count`</sub>
 
-## 56. The Teleological Recombinator
+## 57. The Teleological Recombinator
 
 Check id: `horizons.recombinator`
 
@@ -1077,6 +1093,27 @@ Check id: `horizons.recombinator`
 - [ ] While the stabilizer is unpowered the second node is never drained and no bolts jump to the first (the first node stays Ordo only); once the stabilizer has a redstone signal the node is no longer locked and the fusing into Potentia starts.
 
 <sub>Already covered by automated pack tests: `recombinator_warms_up_then_attempts_at_the_interval`, `recombinator_merges_and_respects_the_lock`, `recombinator_merge_arithmetic`, `recombinator_candidate_passes_prefer_primals`, `recombinator_idle_cases_do_nothing`</sub>
+
+## 58. Horizons sounds
+
+Check id: `horizons.sounds`
+
+**Steps**
+
+1. Place a cactus and use golem powder on it to make a cactus golem; spawn a zombie nearby. You have an Injector with syringes, a Seroconverter, a Vis Dynamo and a Vortex Attenuator in front of you, and a wand in your hotbar.
+2. Let the zombie hit the cactus golem: listen for a thorns prick on the zombie.
+3. Right-click the Vortex Attenuator with the wand: listen for a host tool clank.
+4. Shoot a syringe at a block and at the zombie, then pick one up: listen for an arrow thud on each hit and a pop on pickup.
+5. Open the Seroconverter: add an aspect from the palette and remove a selected one (soft host click each), then use the mode switches and scroll arrows (no click).
+6. Open the Vis Dynamo and click each of its six cells: a soft host click on every one.
+7. Optional: stand near an open planar gateway (reuse the Gateway check's staging) and wait a few seconds: a low evil-portal drone now and then.
+8. Stand near a Planar Vortex: the vortex hum is still there.
+
+**Expect**
+
+- [ ] Thorns prick on the attacker; a host tool clank on the wand click; an arrow thud and a pickup pop; a soft click only on aspect add/remove and on the six dynamo cells; a low drone near an open gateway; the vortex hum unchanged.
+
+<sub>Already covered by automated pack tests: `cactus_golem_thorns_plays_the_thorns_sound`, `attenuator_wand_click_plays_the_host_tool_sound`, `syringe_hit_plays_the_arrow_hit_sound`</sub>
 
 ---
 Report each check with the [QA report form](../../../issues/new?template=qa-report.yml) (chapter `horizons`).

@@ -1,6 +1,6 @@
 # QA: Thaumic Concilium
 
-Chapter id `concilium`, 98 checks. In game this is the FTB Quests chapter **QA: Thaumic Concilium**; each check there has a green "Set up this check" line that builds its test site.
+Chapter id `concilium`, 88 checks. In game this is the FTB Quests chapter **QA: Thaumic Concilium**; each check there has a green "Set up this check" line that builds its test site.
 
 ## 1. Thaumaturges: meeting, trading and fighting beside them
 
@@ -98,7 +98,73 @@ Check id: `concilium.withered_botanist`
 
 - [ ] Three or four Botania mystical flowers of random colours bloom around it, petals and coloured motes rise, the wind sighs, and the body is gone.
 
-## 6. Chort and Sloppy Alchemist
+## 6. Overanimated and its Alive Limbs (with Thaumic Horizons)
+
+Check id: `concilium.overanimated`
+
+**Steps**
+
+1. An Overanimated stands six blocks ahead; you have a thaumometer, a diamond sword with Looting III and an iron sword. Scan it, then open the Thaumonomicon at "Fallen" and read its two Overanimated pages: judge clarity, typos, and the picture.
+2. Let it come at you, then kill it with the iron sword (survival).
+3. Fight the limbs; kill some with the plain iron sword and some with the Looting III sword.
+4. Over a few nights, keep an eye out for Overanimated spawning on their own.
+
+**Expect**
+
+- [ ] A humanoid in a torn robe with the Overanimated skin; it walks at a zombie's pace, stares straight at you, gargles, swings its arm on each hit (about 2.5 hearts).
+- [ ] No death fall: it bursts at once into a spray of red blood and six Alive Limbs (head, body, two arms, two legs) flung outwards, each lying flat with the Thaumaturge's skin. It drops nothing and no experience.
+- [ ] The limbs crawl after you a little slower than you walk, now and then lunge at you from a few blocks (1.5 hearts a hit), and gargle. Each drops 0-1 meat chunk (beef, chicken or pork) and some experience; with Looting III, 3-4 chunks each.
+- [ ] They turn up rarely, alone or in pairs, in the dark like other monsters, in any biome. Judge the feel: too common, too tough?
+
+<sub>Already covered by automated pack tests: `attributes_and_target_goals`, `death_bursts_into_six_limbs_and_drops_nothing`, `limb_melee_reach_and_cooldown`, `limb_type_survives_save_and_load`, `limb_loot_shares_and_exact_looting`, `spawn_modifier_and_placement`, `bestiary_pages_and_lang`</sub>
+
+## 7. Red-Powered Mind and the Seeing Eye (with Thaumic Horizons)
+
+Check id: `concilium.red_powered_mind`
+
+**Steps**
+
+1. A Red-Powered Mind sits three blocks ahead with a lever beside it and a line of redstone dust to a second lever further off. Walk around it, then flick the levers on and off.
+2. Read the research "Red-Powered Mind" in the Concilium tab: judge clarity, typos, and both recipe pages (the vat infusion and the Seeing Eye in the crucible).
+3. Right-click the mind with the Seeing Eye and read its tooltip. Sneak-use the Astral Monitor, put the eye in its slot, close it and hold the monitor.
+4. Set the mind's power to a few values (the near lever gives 15; the far lever through the dust gives less) and read the four glyphs on the held monitor. Then walk 200 blocks away, or into the Nether, and read them again.
+5. Bind a second eye to a stone block and put it in a second monitor; hold it.
+6. Run /thaumicconcilium qa lithograph_mind with the mind's position and look at the lithograph HUD in the corner.
+
+**Expect**
+
+- [ ] A small pinkish brain with a cord, glowing faintly (light 7), slowly turning to look at you within 6 blocks and drifting idly otherwise. It gives off no redstone signal itself.
+- [ ] The text reads as the original's two pages; the vat recipe takes a Mad Thaumaturge, liquid death, redstone blocks, a repeater, a comparator and a void seed.
+- [ ] The tooltip shows the linked X, Y, Z and dimension; the monitor takes the bound eye (an unbound eye won't go in).
+- [ ] Four glyphs in a row show the power in binary, highest bit on the left (lit = 1): 15 is all lit, 0 all dark. The reading still updates far away and from another dimension.
+- [ ] A monitor bound to a plain block shows four dark glyphs.
+- [ ] The HUD shows that slot's power as a column of four glyphs, the same binary reading.
+
+<sub>Already covered by automated pack tests: `block_stores_best_neighbour_signal_and_record_follows`, `mind_placed_beside_power_reads_it_a_tick_later_and_has_no_server_ticker`, `a_mind_in_an_unloaded_chunk_still_reads_its_last_power`, `creature_infusion_recipe_loads`, `creature_places_the_block_in_air_and_drops_it_otherwise`, `eye_binds_to_any_block_and_crafting_clears_it`, `monitor_accepts_a_bound_eye_and_not_an_unbound_one`, `held_monitor_gets_the_power_within_ten_ticks_and_only_on_change`, `lithographer_writes_the_mind_descriptor_and_the_party_carries_brains`, `research_pages_and_lang_exist`</sub>
+
+## 8. Doped Squid (with Thaumic Bases and Thaumic Horizons)
+
+Check id: `concilium.dope_squid`
+
+**Steps**
+
+1. Read the research "Doped Squid" in the Concilium tab (needs Thaumic Horizons): judge clarity, typos, and the infusion page (ten components: air and fire crystals and the eight tobacco powders).
+2. Use the spawn egg to place a squid in the air, then right-click it with tobacco leaves. Right-click it again with another leaf, then with a stick.
+3. Right-click it with the angry tobacco powder (the squid keeps the flavour; the powder stays in your hand). Give yourself temporary warp (for example /thaumaturge warp add temporary 10) and wait up to 20 seconds, within sight of the squid.
+4. Run away: sprint 20 blocks from it, then fly or climb and watch it. Right-click it with an empty hand to make it sit, again to stand it up.
+5. Break it (kill it a few times with a looting sword).
+
+**Expect**
+
+- [ ] The text is the original's: "Doped Squid", "Passive smoking does more harm you know?" and the tobacco story. The infusion needs a squid in the Thaumic Horizons vat.
+- [ ] The first leaf tames it at once (hearts) and it sits; a second leaf heals it by five (hearts); feeding leaves as owner also toggles sitting (as the original). A stick also toggles sitting.
+- [ ] The powder changes nothing visible. Every 20 seconds the squid fizzes and puffs smoke at its face; with 10 or more temporary warp you receive Strength II (angry tobacco) and lose exactly 10 temporary warp; with less, nothing happens.
+- [ ] While standing it flies after you through the air and snaps to you beyond 15 blocks; sitting makes it hang still, tilt flat and sink slowly. It makes no sounds and takes no fall damage.
+- [ ] It drops one to three ink sacs (more with Looting).
+
+<sub>Already covered by automated pack tests: `type_numbers_and_no_breeding`, `leaves_tame_sit_and_heal`, `owner_orders_powder_and_sitting`, `pulse_smokes_for_ten_warp`, `sitting_does_not_charge_and_standing_does`, `follows_and_teleports_beyond_fifteen`, `flavour_saves_and_loads_as_tobacco`, `loot_is_ink_one_to_three_plus_looting`, `vat_recipe_and_display_load`, `research_entry_and_lang_exist`</sub>
+
+## 9. Chort and Sloppy Alchemist
 
 Check id: `concilium.sloppy_alchemist`
 
@@ -121,7 +187,7 @@ Check id: `concilium.sloppy_alchemist`
 
 <sub>Already covered by automated pack tests: `attributes_and_sizes`, `spawn_hook_mounts_a_chort`, `freed_and_unfreed_interaction`, `spit_volley`, `alchemist_charge`, `alchemist_research_entry`, `data_resolves`</sub>
 
-## 7. Burned Witch: her brews, orbit and immunity
+## 10. Burned Witch: her brews, orbit and immunity
 
 Check id: `concilium.burned_witch`
 
@@ -143,7 +209,7 @@ Check id: `concilium.burned_witch`
 
 <sub>Already covered by automated pack tests: `attributes_and_flags`, `brew_choice`, `projectiles_and_items`, `orbit_and_throw_cycle`, `immune_to_brews`, `loot_as_the_originals_roll`, `burned_witch_research_entry`, `data_resolves`</sub>
 
-## 8. Imp pact
+## 11. Imp pact
 
 Check id: `concilium.imp_pact`
 
@@ -163,7 +229,7 @@ Check id: `concilium.imp_pact`
 
 <sub>Already covered by automated pack tests: `imp_pact_starts_and_never_cancels`, `pact_players_are_not_targeted`</sub>
 
-## 9. Burning Site: the village pen, its hunter, stake and palisade
+## 12. Burning Site: the village pen, its hunter, stake and palisade
 
 Check id: `concilium.burning_site`
 
@@ -187,7 +253,7 @@ Check id: `concilium.burning_site`
 
 <sub>Already covered by automated pack tests: `places_plain`, `places_desert_rotated`, `second_chunk_pass_spawns_no_second_hunter`, `one_per_village_picks_the_first_site`, `injection`, `targeting_rule`, `reload_swaps_again`, `stockade_exists_only_with_the_remake`, `stockade_behaviour`, `stake_parts`</sub>
 
-## 10. Casting bracelets: worn, off-hand and in hand
+## 13. Casting bracelets: worn, off-hand and in hand
 
 Check id: `concilium.bracelets`
 
@@ -202,6 +268,7 @@ Check id: `concilium.bracelets`
 7. Next: You hold the eldritch bracelet in your main hand, in front of an Arcane Workbench. Right-click to cast Impulse.
 8. Use it in the Arcane Workbench's wand slot. (Tapping an aura node needs a real node: find one if you want that part.)
 9. Next: You are already wearing the void bracelet, and a shield is in your hotbar. Put the shield in your off hand and press V.
+10. Next: Wear each of Concilium's own bracelets in turn (livingwood, dreamwood and terrasteel need Botania; blood needs Neo Vitae; infernal, tainted, eldritch always) and press V with a focus in it. Open Controls and look for the cast key.
 
 **Expect**
 
@@ -216,10 +283,11 @@ Check id: `concilium.bracelets`
 - [ ] Taps nodes and works in the Arcane Workbench like a wand.
 - [ ] Nothing is cast; the action bar says your shield arm is busy (only shield foci cast past a shield).
 - [ ] Take the shield out: V casts again. A bracelet held in either hand still right-clicks normally.
+- [ ] Each shows its own band and rims and casts from the one Thaumic Bases cast key; Controls lists a single bracelet cast key (Thaumic Bases), not two.
 
 <sub>Already covered by automated pack tests: `bracelet_casting`, `bracelet_parts`</sub>
 
-## 11. Channelled spells and the focus radial
+## 14. Channelled spells and the focus radial
 
 Check id: `concilium.bracelet_channel`
 
@@ -234,7 +302,7 @@ Check id: `concilium.bracelet_channel`
 - [ ] Snowballs while held; the arm stays up and motes swirl at the wrist; it lowers on release.
 - [ ] A radial of your foci; the chosen focus socketed in the bracelet; the HUD next to the hotbar shows it and the vis bars.
 
-## 12. Blood Bracelet: vis from your soul network
+## 15. Blood Bracelet: vis from your soul network
 
 Check id: `concilium.blood_bracelet`
 
@@ -254,7 +322,7 @@ Check id: `concilium.blood_bracelet`
 
 <sub>Already covered by automated pack tests: `blood_bracelet_exists_only_with_neovitae`, `blood_bracelet_refills_worn_not_carried`, `blood_bracelet_health_fallback_kills_at_three`</sub>
 
-## 13. Drainage Syringe: draw and return vis, mana and blood
+## 16. Drainage Syringe: draw and return vis, mana and blood
 
 Check id: `concilium.drainage_syringe`
 
@@ -277,7 +345,7 @@ Check id: `concilium.drainage_syringe`
 
 <sub>Already covered by automated pack tests: `syringe_exists_only_with_all_three_mods`, `syringe_draws_from_mobs`, `syringe_drains_players_of_each_type`, `open_syringe_returns_to_the_user`, `syringe_type_cycles_only_when_empty`</sub>
 
-## 14. Terrasteel Bracelet: the volley and one release per raise
+## 17. Terrasteel Bracelet: the volley and one release per raise
 
 Check id: `concilium.volley`
 
@@ -298,7 +366,7 @@ Check id: `concilium.volley`
 
 <sub>Already covered by automated pack tests: `bracelet_volley`, `riposte_past_window_and_same_raise`</sub>
 
-## 15. Riposte and Aegis foci: building them and how they look
+## 18. Riposte and Aegis foci: building them and how they look
 
 Check id: `concilium.shield_build`
 
@@ -319,7 +387,7 @@ Check id: `concilium.shield_build`
 
 <sub>Already covered by automated pack tests: `guard_gate_walk`, `guard_look_messages`</sub>
 
-## 16. Guard stance: aimed spells and the shield
+## 19. Guard stance: aimed spells and the shield
 
 Check id: `concilium.shield_guard`
 
@@ -340,7 +408,7 @@ Check id: `concilium.shield_guard`
 
 <sub>Already covered by automated pack tests: `guard_gate_walk`, `guard_gate_press`</sub>
 
-## 17. Riposte: arming, parrying melee and arrows, and expiry
+## 20. Riposte: arming, parrying melee and arrows, and expiry
 
 Check id: `concilium.riposte`
 
@@ -376,7 +444,7 @@ Check id: `concilium.riposte`
 
 <sub>Already covered by automated pack tests: `riposte_arm_release_parry`, `guard_look_messages`, `riposte_needs_shield_and_cleanup`, `riposte_past_window_and_same_raise`, `riposte_archer_range`, `riposte_expiry`</sub>
 
-## 18. Aegis: the ward, its arc and expiry
+## 21. Aegis: the ward, its arc and expiry
 
 Check id: `concilium.aegis`
 
@@ -404,7 +472,7 @@ Check id: `concilium.aegis`
 
 <sub>Already covered by automated pack tests: `aegis_blocks`, `guard_look_messages`, `aegis_forced_block_triggers_riposte`</sub>
 
-## 19. Aegis through an aura, with a friend on LAN
+## 22. Aegis through an aura, with a friend on LAN
 
 Check id: `concilium.aegis_aura`
 
@@ -421,7 +489,7 @@ Check id: `concilium.aegis_aura`
 
 <sub>Already covered by automated pack tests: `aegis_aura_shares`</sub>
 
-## 20. Riposte and Aegis together: a second client and shader packs
+## 23. Riposte and Aegis together: a second client and shader packs
 
 Check id: `concilium.shield_together`
 
@@ -445,7 +513,7 @@ Check id: `concilium.shield_together`
 
 <sub>Already covered by automated pack tests: `aegis_forced_block_triggers_riposte`, `guard_look_messages`</sub>
 
-## 21. Primal arrows
+## 24. Primal arrows
 
 Check id: `concilium.primal_arrows`
 
@@ -468,7 +536,7 @@ Check id: `concilium.primal_arrows`
 
 <sub>Already covered by automated pack tests: `primal_arrows_effects`, `primal_arrows_damage_types`, `primal_arrows_items_recipes_nbt`, `crimson_archer_fires_primal_arrow`</sub>
 
-## 22. Powders: settling, Pride and Greed
+## 25. Powders: settling, Pride and Greed
 
 Check id: `concilium.powders`
 
@@ -486,7 +554,7 @@ Check id: `concilium.powders`
 - [ ] The zombie is flung towards x 0, z 0, 'the centre of the world', not simply away from the dust.
 - [ ] The zombie is dragged onto the spot where the dust settled.
 
-## 23. Shard Mills: look and cranking
+## 26. Shard Mills: look and cranking
 
 Check id: `concilium.shard_mills`
 
@@ -501,7 +569,7 @@ Check id: `concilium.shard_mills`
 - [ ] Models sit right in hand (positions are first guesses: describe or screenshot what is off), armour layers fit, no missing textures.
 - [ ] It tips toward you while loading; while grinding it is held bottom-forward with the crank spinning and the other hand working it; dust trails behind the motes.
 
-## 24. Burdening Amulet and the pumpkin veil
+## 27. Burdening Amulet and the pumpkin veil
 
 Check id: `concilium.burdening_amulet`
 
@@ -517,7 +585,7 @@ Check id: `concilium.burdening_amulet`
 - [ ] Without the veil: Death Gaze withers whatever you look at, your wolf included, and turns it on you.
 - [ ] With the pumpkin on: no Death Gaze; the wolf attacks what you look at; your warp still drains.
 
-## 25. Runic Windings and the strong numbers
+## 28. Runic Windings and the strong numbers
 
 Check id: `concilium.runic_windings`
 
@@ -531,7 +599,7 @@ Check id: `concilium.runic_windings`
 
 - [ ] The shield grows with both pieces and refills faster; the workbench vis discount applies. The strong numbers feel acceptable (report any that don't).
 
-## 26. Tight Belt
+## 29. Tight Belt
 
 Check id: `concilium.tight_belt`
 
@@ -544,7 +612,7 @@ Check id: `concilium.tight_belt`
 
 - [ ] Warp turns into Thaumarhia by total warp, drains about 1 in 25 per tick, and the belt leaks flux gas.
 
-## 27. Bottles thrown
+## 30. Bottles thrown
 
 Check id: `concilium.bottles`
 
@@ -557,7 +625,7 @@ Check id: `concilium.bottles`
 
 - [ ] Fire goes out, the blaze is scalded; the taint splashes Flux Taint, fibres and flux gas, with splash particles.
 
-## 28. Dump Jackboots
+## 31. Dump Jackboots
 
 Check id: `concilium.jackboots`
 
@@ -570,7 +638,7 @@ Check id: `concilium.jackboots`
 
 - [ ] You rise steadily laying a block beneath you; releasing sneak never leaves a gap; same on the client.
 
-## 29. Rifts from nodes and charging a destabilized crystal
+## 32. Rifts from nodes and charging a destabilized crystal
 
 Check id: `concilium.node_rift_crystal`
 
@@ -590,7 +658,7 @@ Check id: `concilium.node_rift_crystal`
 
 <sub>Already covered by automated pack tests: `spatial_rift`, `condenser_and_crystal`</sub>
 
-## 30. Vis Conductor
+## 33. Vis Conductor
 
 Check id: `concilium.vis_conductor`
 
@@ -607,7 +675,7 @@ Check id: `concilium.vis_conductor`
 - [ ] Let go at nothing: the crystal bursts in a small explosion.
 - [ ] With Dematerialization: the mob takes damage for what you drained; an auram charge shrinks the rift, and draining enough closes it quietly.
 
-## 31. Wisp Launcher
+## 34. Wisp Launcher
 
 Check id: `concilium.wisp_launcher`
 
@@ -619,7 +687,7 @@ Check id: `concilium.wisp_launcher`
 
 - [ ] The wisp is reeled in, then flung where you look as a charged wisp that hurts everything within 4 blocks of its path and leaves them vis-exhausted.
 
-## 32. Vis Condenser discharge
+## 35. Vis Condenser discharge
 
 Check id: `concilium.vis_condenser`
 
@@ -632,7 +700,7 @@ Check id: `concilium.vis_condenser`
 
 - [ ] A bolt in the crystal's colour shoots out of the opposite side as far as the signal is strong, hitting harder the shorter it is; up to 16 charge is spent.
 
-## 33. The Hex and taming a flux rift with a lesser hex
+## 36. The Hex and taming a flux rift with a lesser hex
 
 Check id: `concilium.hex`
 
@@ -652,7 +720,7 @@ Check id: `concilium.hex`
 
 <sub>Already covered by automated pack tests: `hex_transmutation`, `lesser_hex`</sub>
 
-## 34. Primal orb: summoned versus thrown
+## 37. Primal orb: summoned versus thrown
 
 Check id: `concilium.primal_orb`
 
@@ -666,7 +734,7 @@ Check id: `concilium.primal_orb`
 
 <sub>Already covered by automated pack tests: `spatial_rift`</sub>
 
-## 35. Reflection focus
+## 38. Reflection focus
 
 Check id: `concilium.reflection`
 
@@ -680,7 +748,7 @@ Check id: `concilium.reflection`
 - [ ] 10 experience points a tick become 1 temporary warp a tick (more with potency).
 - [ ] The bracelet's vis doesn't go down: Reflection refunds what it charges.
 
-## 36. Warp Extraction focus
+## 39. Warp Extraction focus
 
 Check id: `concilium.warp_extraction`
 
@@ -695,7 +763,7 @@ Check id: `concilium.warp_extraction`
 - [ ] Holding draws the charge you look at in front of you; letting go hurls it.
 - [ ] Each creature it touches costs a point of temporary warp a tick; damage comes from permanent warp only.
 
-## 37. Alchemist's Spree focus
+## 40. Alchemist's Spree focus
 
 Check id: `concilium.alchemist_spree`
 
@@ -708,7 +776,7 @@ Check id: `concilium.alchemist_spree`
 
 - [ ] Snowball → frost shard along your aim; egg → a taint spider; clear water bottle → thick taint bottle; fire charge → explosive orb that only sets fires with Primal Essence.
 
-## 38. Taint Animation focus
+## 41. Taint Animation focus
 
 Check id: `concilium.taint_animation`
 
@@ -723,7 +791,7 @@ Check id: `concilium.taint_animation`
 - [ ] Every half second a fibre wears down a stage (or vanishes) into a taintacle, or gas becomes a swarm, aimed at what you look at.
 - [ ] Sneaking: tainted mobs within 16 go for your target, with Strength from your permanent warp (up to 200) at potency.
 
-## 39. Ring of Blustering Light
+## 42. Ring of Blustering Light
 
 Check id: `concilium.ring_blustering`
 
@@ -736,7 +804,7 @@ Check id: `concilium.ring_blustering`
 
 - [ ] The ring shows in the slot and fills a hotbar wand with vis, and shields; the three foci refuse without it (action-bar message, no vis spent).
 
-## 40. Ethereal Manipulator focus
+## 43. Ethereal Manipulator focus
 
 Check id: `concilium.ethereal_manipulator`
 
@@ -749,7 +817,7 @@ Check id: `concilium.ethereal_manipulator`
 
 - [ ] It holds the item or projectile in front of you; the wheel sets the distance 1 to 16 and does not change your hotbar slot while channelling.
 
-## 41. Scribing focus on a second player
+## 44. Scribing focus on a second player
 
 Check id: `concilium.scribing`
 
@@ -762,7 +830,7 @@ Check id: `concilium.scribing`
 
 - [ ] Their Thaumaturge runic shield refills, never past what their gear grants; runes stream from you to them.
 
-## 42. Foundation foci: cost and fire rate
+## 45. Foundation foci: cost and fire rate
 
 Check id: `concilium.foundation_foci`
 
@@ -776,7 +844,7 @@ Check id: `concilium.foundation_foci`
 
 - [ ] Each focus costs a sensible amount of vis (report any that feel off); the flurry fires about every 4 + complexity/8 ticks; the Thaumic Concilium tab opens after Base Auromancy and gates its parts.
 
-## 43. Valet Seal: speaking a phrase to lever, door, lamp and bell
+## 46. Valet Seal: speaking a phrase to lever, door, lamp and bell
 
 Check id: `concilium.valet_phrase`
 
@@ -812,7 +880,7 @@ Check id: `concilium.valet_phrase`
 
 <sub>Already covered by automated pack tests: `valet_chat_arms_exact_phrase_in_range_for_owner`, `valet_armed_click_toggles_a_lever_once`, `valet_bell_arms_like_the_phrase`</sub>
 
-## 44. Valet Seal: reach, several seals and a second player
+## 47. Valet Seal: reach, several seals and a second player
 
 Check id: `concilium.valet_reach`
 
@@ -840,7 +908,7 @@ Check id: `concilium.valet_reach`
 
 <sub>Already covered by automated pack tests: `valet_chat_arms_exact_phrase_in_range_for_owner`, `valet_expires_unserved_and_idles_free`</sub>
 
-## 45. Assistant Seal: jarring a pig, Order and Entropy
+## 48. Assistant Seal: jarring a pig, Order and Entropy
 
 Check id: `concilium.assistant_seal`
 
@@ -868,7 +936,7 @@ Check id: `concilium.assistant_seal`
 
 <sub>Already covered by automated pack tests: `assistant_hunt_filter`, `assistant_jars_when_damage_reaches_health_else_hits`, `assistant_order_and_entropy_settings`</sub>
 
-## 46. Golem Bydlo: made in the vat, its look and riding
+## 49. Golem Bydlo: made in the vat, its look and riding
 
 Check id: `concilium.golem_bydlo`
 
@@ -897,7 +965,7 @@ Check id: `concilium.golem_bydlo`
 
 <sub>Already covered by automated pack tests: `bydlo_chain_converts_through_the_vat_and_keeps_data`, `bydlo_vat_refusal_and_chain_inputs`, `bydlo_stats_and_vat_refusal`, `bydlo_ride_and_step_height`</sub>
 
-## 47. Golem Bydlo: Excavation and Wrath Attraction
+## 50. Golem Bydlo: Excavation and Wrath Attraction
 
 Check id: `concilium.bydlo_foci`
 
@@ -919,7 +987,7 @@ Check id: `concilium.bydlo_foci`
 
 <sub>Already covered by automated pack tests: `bydlo_excavation_respects_break_event`, `bydlo_commands_read_the_focus_and_keep_the_cooldown`, `bydlo_punch_damage_range_and_friends_spared`</sub>
 
-## 48. Vengeful Golem: finding it, taunts and dimensions
+## 51. Vengeful Golem: finding it, taunts and dimensions
 
 Check id: `concilium.vengeful_meeting`
 
@@ -951,7 +1019,7 @@ Check id: `concilium.vengeful_meeting`
 
 <sub>Already covered by automated pack tests: `vengeful_golem_data_tag_loot_spawn_and_bestiary`, `vengeful_golem_attributes_bell_and_egg`, `vengeful_golem_enslaves_in_sight_and_releases_otherwise`, `vengeful_golem_ranged_goal_refuses_inside_one_block`</sub>
 
-## 49. Vengeful Golem: earmuffs and wandering mobs
+## 52. Vengeful Golem: earmuffs and wandering mobs
 
 Check id: `concilium.vengeful_effects`
 
@@ -970,7 +1038,7 @@ Check id: `concilium.vengeful_effects`
 
 <sub>Already covered by automated pack tests: `earmuffs_in_tag_and_muffle_the_golem`, `vengeful_golem_never_enslaves_with_earmuffs`, `vengeful_golem_sends_mobs_wandering`</sub>
 
-## 50. Earmuffs: craft and wear
+## 53. Earmuffs: craft and wear
 
 Check id: `concilium.earmuffs`
 
@@ -986,7 +1054,7 @@ Check id: `concilium.earmuffs`
 
 <sub>Already covered by automated pack tests: `earmuffs_in_tag_and_muffle_the_golem`, `new_data_files_resolve`</sub>
 
-## 51. Polished infusion and the Polishment Device
+## 54. Polished infusion and the Polishment Device
 
 Check id: `concilium.polished_infusion`
 
@@ -1011,7 +1079,7 @@ Check id: `concilium.polished_infusion`
 
 <sub>Already covered by automated pack tests: `polishment_lookup`, `polishment_gate`</sub>
 
-## 52. Xylography
+## 55. Xylography
 
 Check id: `concilium.xylography`
 
@@ -1027,7 +1095,7 @@ Check id: `concilium.xylography`
 
 <sub>Already covered by automated pack tests: `xylography_signs_wand`</sub>
 
-## 53. Astral Monitor
+## 56. Astral Monitor
 
 Check id: `concilium.astral_monitor`
 
@@ -1047,7 +1115,7 @@ Check id: `concilium.astral_monitor`
 - [ ] The frame gems cycle through their colours; the tooltip says "Watching" and the signed player's name.
 - [ ] Constellation glyphs hover over the screen showing that player's health (and mana with Botania); the slot cannot be emptied by clicking the monitor.
 
-## 54. Lithographer and the Lithograph HUD
+## 57. Lithographer and the Lithograph HUD
 
 Check id: `concilium.lithographer`
 
@@ -1070,7 +1138,7 @@ Check id: `concilium.lithographer`
 
 <sub>Already covered by automated pack tests: `lithographer_build`</sub>
 
-## 55. Astral Monitor and Lithograph HUD: the blood glyph
+## 58. Astral Monitor and Lithograph HUD: the blood glyph
 
 Check id: `concilium.astral_blood`
 
@@ -1090,7 +1158,7 @@ Check id: `concilium.astral_blood`
 
 <sub>Already covered by automated pack tests: `party_stats_blood_frames`, `blood_ceiling_remembers_the_best_orb`</sub>
 
-## 56. Quicksilver Reactor and the Quicksilver Elemental
+## 59. Quicksilver Reactor and the Quicksilver Elemental
 
 Check id: `concilium.quicksilver_reactor`
 
@@ -1111,7 +1179,7 @@ Check id: `concilium.quicksilver_reactor`
 
 <sub>Already covered by automated pack tests: `quicksilver_reactor_merge`</sub>
 
-## 57. Thaumaturge's and Warped Drums
+## 60. Thaumaturge's and Warped Drums
 
 Check id: `concilium.drums`
 
@@ -1137,7 +1205,7 @@ Check id: `concilium.drums`
 
 <sub>Already covered by automated pack tests: `drum_offhand`</sub>
 
-## 58. Drum stance: casting while drumming
+## 61. Drum stance: casting while drumming
 
 Check id: `concilium.drum_stance`
 
@@ -1161,7 +1229,7 @@ Check id: `concilium.drum_stance`
 
 <sub>Already covered by automated pack tests: `bracelet_drum_stance`, `bracelet_drum_taint`</sub>
 
-## 59. Crimson Paladin, Archer and Ranger
+## 62. Crimson Paladin, Archer and Ranger
 
 Check id: `concilium.crimson_mobs`
 
@@ -1185,7 +1253,7 @@ Check id: `concilium.crimson_mobs`
 
 <sub>Already covered by automated pack tests: `crimson_stats_and_gear`, `crimson_drops`, `crimson_paladin_spells`, `crimson_archer_fires_primal_arrow`, `crimson_ranger_sprays_shard_powder`, `archer_damage_multiplier`, `crimson_knight_replacement_rate`, `crimson_ranger_spawn_modifier`</sub>
 
-## 60. Crimson outfits
+## 63. Crimson outfits
 
 Check id: `concilium.crimson_outfits`
 
@@ -1204,7 +1272,7 @@ Check id: `concilium.crimson_outfits`
 
 <sub>Already covered by automated pack tests: `outfit_tables_resolve_and_split`, `our_cult_mobs_wear_table_outfits`, `host_cultists_and_pontifex_unchanged`</sub>
 
-## 61. Cultist tower in the wild
+## 64. Cultist tower in the wild
 
 Check id: `concilium.cultist_tower`
 
@@ -1220,7 +1288,7 @@ Check id: `concilium.cultist_tower`
 
 <sub>Already covered by automated pack tests: `tower_template_contents`, `tower_ground_rule`, `tower_loot_table`, `tower_placement_spawns_persistent_archers`</sub>
 
-## 62. Gilded Crimson Helm
+## 65. Gilded Crimson Helm
 
 Check id: `concilium.crimson_helm`
 
@@ -1235,7 +1303,7 @@ Check id: `concilium.crimson_helm`
 
 <sub>Already covered by automated pack tests: `crimson_paladin_gilded_helm`</sub>
 
-## 63. Ethereal Shackles and ethereal no-clip
+## 66. Ethereal Shackles and ethereal no-clip
 
 Check id: `concilium.ethereal_shackles`
 
@@ -1262,7 +1330,7 @@ Check id: `concilium.ethereal_shackles`
 
 <sub>Already covered by automated pack tests: `crimson_paladin_spells`, `chained_blocks_and_counts_down`, `ethereal_flight_and_idle`, `ethereal_damage_and_heal`, `flesh_gain_rules`, `flesh_max_health_modifier`, `respawn_rule`, `robe_toggle_on_state`, `state_round_trip`</sub>
 
-## 64. Lesser Crimson Portal and its boss
+## 67. Lesser Crimson Portal and its boss
 
 Check id: `concilium.crimson_portal`
 
@@ -1284,7 +1352,7 @@ Check id: `concilium.crimson_portal`
 
 <sub>Already covered by automated pack tests: `portal_stage_functions`, `portal_stats_and_spawn`, `rift_route_sets_boss_flag`, `portal_boss_at_stage_13`</sub>
 
-## 65. The Crimson Pontifex: fight, drops and loot
+## 68. The Crimson Pontifex: fight, drops and loot
 
 Check id: `concilium.pontifex`
 
@@ -1311,7 +1379,7 @@ Check id: `concilium.pontifex`
 
 <sub>Already covered by automated pack tests: `pontifex_stats_bar_and_loot`, `enslave_flag`, `pontifex_damage_split`, `pontifex_attack_rolls`, `pontifex_drop_odds`, `pontifex_wears_his_gear`, `notes_unlock_research`, `host_cultists_and_pontifex_unchanged`</sub>
 
-## 66. Crimson Spells: the six symbology spells
+## 69. Crimson Spells: the six symbology spells
 
 Check id: `concilium.crimson_spells`
 
@@ -1331,7 +1399,7 @@ Check id: `concilium.crimson_spells`
 
 <sub>Already covered by automated pack tests: `registered_with_paths`, `research_teaches_all_five`, `incarcerous_by_infusion`, `arrow_damage_by_infusion`, `bolts_hit_only_their_kind`, `blind_by_infusion`, `note_and_entry`</sub>
 
-## 67. Crimson Annales
+## 70. Crimson Annales
 
 Check id: `concilium.crimson_annales`
 
@@ -1348,7 +1416,7 @@ Check id: `concilium.crimson_annales`
 
 <sub>Already covered by automated pack tests: `annales_use`, `annales_loot_entries`</sub>
 
-## 68. Pontifex Hammer
+## 71. Pontifex Hammer
 
 Check id: `concilium.pontifex_hammer`
 
@@ -1364,7 +1432,7 @@ Check id: `concilium.pontifex_hammer`
 
 <sub>Already covered by automated pack tests: `hammer_life_steal`</sub>
 
-## 69. Pontifex Robe
+## 72. Pontifex Robe
 
 Check id: `concilium.pontifex_robe`
 
@@ -1382,7 +1450,7 @@ Check id: `concilium.pontifex_robe`
 
 <sub>Already covered by automated pack tests: `robe_dye_result`, `robe_toggle_state`, `robe_drops_cultist_aggro`</sub>
 
-## 70. Arcane Levitator
+## 73. Arcane Levitator
 
 Check id: `concilium.arcane_levitator`
 
@@ -1402,7 +1470,7 @@ Check id: `concilium.arcane_levitator`
 
 <sub>Already covered by automated pack tests: `levitator_lifts_and_stops`, `levitator_stack_height`, `levitator_redstone_off`, `levitator_sneak_damps_fall`, `levitator_recipe_output`, `levitator_cache_follows_neighbours`</sub>
 
-## 71. Crimson Dagger: raise, stab, bleed and self-cut
+## 74. Crimson Dagger: raise, stab, bleed and self-cut
 
 Check id: `concilium.crimson_dagger`
 
@@ -1430,7 +1498,7 @@ Check id: `concilium.crimson_dagger`
 
 <sub>Already covered by automated pack tests: `trunk_dagger_data`, `trunk_raise_stun_slow_tiers`, `trunk_bleed_requires_raise`, `trunk_bleed_stacks_and_window`, `trunk_blood_from_bleed_kill`, `trunk_blood_from_dagger_kill_only`, `trunk_self_cut_gate`, `trunk_dagger_hit_damage_type`</sub>
 
-## 72. Flesh Crucible
+## 75. Flesh Crucible
 
 Check id: `concilium.flesh_crucible`
 
@@ -1440,18 +1508,19 @@ Check id: `concilium.flesh_crucible`
 2. A Flesh Crucible stands 3 blocks ahead and you hold Mad Thaumaturge, pig and zombie spawn eggs; you have flesh 0. Stand in the crucible with flesh 0: nothing happens.
 3. Give yourself flesh (/thaumicconcilium qa flesh 10), then stand in the empty crucible: nothing. Spawn a Mad Thaumaturge beside it and push or lead it into the crucible to smelt it: it vanishes, the block stays a Flesh Crucible and its store gains 2 (up to 64).
 4. Stand in the filled crucible with flesh: each tick sips 1. Also drop a pig and a zombie into an empty crucible.
-5. Next: You have the Material Peeler and Quicksilver Crucible research, and the whole Flesh Crucible infusion kit: three motes, the Quicksilver Reactor (the catalyst), a Nether Shard, three Crimson Plating and Bright Nitor.
-6. Build an infusion altar yourself (the pad is empty) and set up the Flesh Crucible infusion from the research page.
+5. Next: You have the Material Peeler, Quicksilver Crucible and Flesh Crucible research, a wand full of vis, an arcane workbench and a Primordial Pearl: craft the pearl at the workbench for three Primordial Motes (perditio 25). Craft again with the pearl that comes back, until it is spent (eight crafts in all).
+6. Then collect the rest of the Flesh Crucible infusion kit: the Quicksilver Reactor (the catalyst), a Nether Shard, three Crimson Plating and Bright Nitor, and build an infusion altar yourself (the pad is empty).
+7. Set up the Flesh Crucible infusion from the research page, with the three motes you made.
 
 **Expect**
 
 - [ ] If a store can be had: while you have flesh and the store has aspect, every tick costs 1 flesh and 1 aspect with a gore sound, and your health bar regrows as the flesh falls.
 - [ ] A smelt leaves the Flesh Crucible in place with 2 more aspect (faithful, checked in the 1.7.10 game); it never turns into a reactor. Other creatures take 1 damage about twice a second. A powered crucible does nothing.
-- [ ] The infusion accepts the three motes with the other components and makes a Flesh Crucible; nothing else blocks it.
+- [ ] The workbench shows one recipe on the Flesh Crucible page: a Primordial Pearl, of any wear, gives three Primordial Motes and the pearl comes back one wear step on (named Nodule, then Mote, as it wears; gone after the eighth craft). The infusion accepts three motes with the other components and makes a Flesh Crucible; nothing else blocks it.
 
-<sub>Already covered by automated pack tests: `crucible_sip`, `crucible_smelt_and_cap`, `crucible_burns_others`, `crucible_recipe_present`, `trunk_smelt_fills_and_stays`, `trunk_sip_every_tick`, `trunk_damage_once_per_ten_ticks`, `flesh_crucible_needs_only_motes_and_its_research`</sub>
+<sub>Already covered by automated pack tests: `crucible_sip`, `crucible_smelt_and_cap`, `crucible_burns_others`, `crucible_recipe_present`, `trunk_smelt_fills_and_stays`, `trunk_sip_every_tick`, `trunk_damage_once_per_ten_ticks`, `flesh_crucible_needs_only_motes_and_its_research`, `pearl_breaks_into_motes_and_comes_back_worn`</sub>
 
-## 73. Material Peeler
+## 76. Material Peeler
 
 Check id: `concilium.material_peeler`
 
@@ -1472,7 +1541,7 @@ Check id: `concilium.material_peeler`
 
 <sub>Already covered by automated pack tests: `bursts_without_hex`, `survives_above_hex`, `touch_flips_ethereal`, `primordial_life_route`, `note_resolves_to_research`</sub>
 
-## 74. Crimson Raid spell and Crimson Initiation
+## 77. Crimson Raid spell and Crimson Initiation
 
 Check id: `concilium.crimson_raid_spell`
 
@@ -1490,7 +1559,7 @@ Check id: `concilium.crimson_raid_spell`
 
 <sub>Already covered by automated pack tests: `raid_needs_robe_and_one_portal`, `raid_portal_despawns`, `initiation_needs_blade_and_robe`</sub>
 
-## 75. The Offertory: the chain, helpers, the Yank and the snap raid
+## 78. The Offertory: the chain, helpers, the Yank and the snap raid
 
 Check id: `concilium.offertory`
 
@@ -1523,7 +1592,7 @@ Check id: `concilium.offertory`
 
 <sub>Already covered by automated pack tests: `minigame_opens_for_the_dagger_and_binds_the_starter`, `minigame_not_for_another_infusion`, `minigame_not_for_a_wrong_ring`, `minigame_offering_before_the_start_blocks_the_recipe`, `minigame_drains_the_binder_only_and_demands_at_40`, `minigame_offering_is_eaten_and_pauses_the_drain`, `minigame_wrong_and_ring_items_are_not_eaten_and_a_miss_bites`, `minigame_snaps_at_the_health_floor`, `minigame_snaps_when_the_player_is_far`, `minigame_ritual_damage_never_kills_but_mobs_and_lava_land`, `minigame_hard_gate_returns_the_rites`, `minigame_saved_data_round_trip`, `minigame_offering_tag_and_recipe_data`</sub>
 
-## 76. Crimson Plating and the Gilded Cult Plate
+## 79. Crimson Plating and the Gilded Cult Plate
 
 Check id: `concilium.crimson_plating`
 
@@ -1538,438 +1607,7 @@ Check id: `concilium.crimson_plating`
 - [ ] The recipe shows on the research page with its ring and costs; the infusion runs at low instability (2) and yields 9 Crimson Plating; the item and its tooltip read well.
 - [ ] Without Crimson Initiation the recipe will not run.
 
-## 77. Feeding a tamed rift to a hex
-
-Check id: `concilium.vessel_feeding`
-
-**Steps**
-
-1. Read its research entry ("What It Keeps", "Rifts That Hold") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You stand four blocks from a lesser hex (Barrier Stone centre) holding a tamed rift. Only a lesser hex is a sink: a full hex tames a rift but never takes burden. You carry 10 temporary and 10 normal warp, a thaumometer, Wrath Cages (they carry warp) and a flux goo bucket.
-3. Sneak and use the hex with nothing in hand: with the temporary warp first, then clear it (/thaumaturge warp remove temporary 10) and use it with only normal warp.
-4. Throw a Wrath Cage onto the hex; pour the flux goo within four blocks. (Not staged: pushing vitium from a Vis Condenser, and standing in a flux aura for a few minutes. Try them by hand if you want those routes.)
-5. Hold the thaumometer on the hex now and then to see the rift's size.
-6. Next: You stand four blocks from a tamed lesser hex, with a stack of Wrath Cages. Throw them onto it and look at the ring stones at a third, two thirds, and past the threshold.
-
-**Expect**
-
-- [ ] Each route makes the rift grow (25 up to 75 as the burden nears the threshold); warp is taken temporary first, then normal, never permanent; thrown warp items vanish.
-- [ ] The rift eats no blocks while the hex holds it; a wild rift nearby still does.
-- [ ] The conversion rates feel about right: roughly three evenings of an active workshop to a break, not one hour and not ten.
-- [ ] Three crack states appear on the ring stones, readable at a glance, the last once the hex is strained. A strained hex still transmutes.
-- [ ] The look is acceptable as a placeholder (it is retextured runes, not final art).
-
-<sub>Already covered by automated pack tests: `routes_f1_f2_f3_w1`, `route_w2_item`, `growth_eats_nothing`, `wild_rift_still_eats`, `chained_rift_unchanged`, `crack_states`, `strained_still_works`</sub>
-
-## 78. A strained hex: loading, sleeping, contributors and absent players
-
-Check id: `concilium.vessel_sink_edges`
-
-**Steps**
-
-1. Read its research entry ("What It Keeps", "Rifts That Hold") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. A tamed lesser hex stands four blocks ahead on the ground where you were (staged here, not on a pad: the break cuts a crater of about 14 blocks round it, so stand on open ground first).
-3. Throw Wrath Cages onto it until it is past its threshold, then save and quit to the title screen and reload the world (or fly far away and back).
-4. Stand near it when it loads.
-5. Next: It is night and a tamed lesser hex stands four blocks ahead on the ground where you were (staged here: the break cuts a crater of about 14 blocks, so stand on open ground first). You carry a bed and a stack of Wrath Cages.
-6. Strain the hex with the cages, keep feeding past its threshold and watch the aura flux in the chunk.
-7. Once the flux that leaked out passes a few hundred, place the bed and sleep through the night with every player in it.
-8. Next: A tamed lesser hex stands four blocks ahead on the ground where you were (staged here: the break cuts a crater, so stand on open ground first). You carry Wrath Cages.
-9. With a friend (LAN), both feed the same hex. Send the friend to the Nether, or the Causal Bouillon, before the break.
-10. Let it break.
-11. A friend feeds the hex, then logs off. Strain it with the cages yourself and let it break while they are away. They log in.
-12. Compare with a friend who fed more or less.
-
-**Expect**
-
-- [ ] The hex and its rift are gone for good (nothing is put back). After the six-second break a blast crater lies round the spot, four anchor blocks stand on its floor 8 to 12 blocks out, and a dormant Vessel hangs three blocks above the middle.
-- [ ] Nobody who fed it is left out: every online contributor is carried to the edge of the arena.
-- [ ] A strained hex returns about 150 percent of what it is fed as aura flux, and nothing breaks until the leak passes its hidden second threshold and everyone sleeps.
-- [ ] Sleeping before that threshold changes nothing.
-- [ ] The friend is taken out of their dimension to a safe spot at the arena edge (15 blocks out), not into rock or lava, and the arena is the overworld one.
-- [ ] They get temporary warp in proportion to their share of the burden, a warp event fires at once, and a message tells them something has come due. It happens once.
-- [ ] Their research book shows the field note The Vessel (unfinished).
-
-<sub>Already covered by automated pack tests: `break_on_reload`, `pure_rules`, `leak_returns_150_percent`, `break_on_sleep`, `sleep_below_leak_threshold_keeps_hex`, `absent_debt_paid`, `note_three_appears_at_the_break_and_completes_at_the_subdue`</sub>
-
-## 79. The Vessel fight: waking, the pull, drawing and phases
-
-Check id: `concilium.vessel_fight`
-
-**Steps**
-
-1. Read its research entry ("The Vessel") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You stand at a corner of the pad, 17 blocks from a dormant Vessel hanging over the middle, with its four anchors round it. Walk in.
-3. Once it is awake, fight a while, then walk well away (more than 48 blocks: break through the glass rim, or use /gamemode creative to fly out) for a minute or more and come back.
-4. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a shield, the ancient stone, a sword and a bow.
-5. Wake it by walking in. Walk straight out from it at 4, 8 and 12 blocks, then jump near it. Do it again with a second player on LAN watching you.
-6. Stand on a path of the stone from the kit (place it yourself), and use the shield.
-7. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a wand, a sword and a shield.
-8. Wake it and use the wand on an anchor. Hold still at the anchor while the tether builds (two draws, then it cools).
-9. When a clot winds up at you, hit it back with your sword toward the hole. Miss one on purpose.
-10. Draw at all four anchors, then do the whole fight alone and, if you can, with two others.
-11. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a wand, a sword, a bow, a shield and the ancient stone.
-12. Wake it and fight it from full Mass down. Notice the swarms at the middle phase and the swell before the gulp in the last.
-13. Note how long the whole fight took solo, and with three.
-14. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel (creative, so you can fly). The airship is not staged: bring a Create airship on Sable physics within 16 blocks of the Vessel once it is awake, with and without a crew aboard. Also park one and leave it.
-
-**Expect**
-
-- [ ] Within 16 blocks it wakes with a swell and a rumble; a boss bar appears. Its starting Mass grows with the players near it (8 solo).
-- [ ] Left alone it goes dormant and keeps its Mass; coming back wakes it where it was.
-- [ ] Walking out at 4 blocks is hard but possible; jumping near it is clearly a mistake. The pull is smooth on your own screen, and the watcher sees you move without snapping back.
-- [ ] Weapons and arrows do not hurt it; arrows and items that reach it feed it. It eats only taint blocks and loose plants, never ordinary terrain.
-- [ ] Each draw takes Mass off; an anchor cools after two draws and shows it. The clot's wind-up is readable (it grows, a ring closes) and the bat-back is hittable. A batted clot staggers the Vessel: no pull for four seconds and drawing goes twice as fast.
-- [ ] A missed clot leaves goo and costs you the tether when it hits. Players who drew or batted count as participants.
-- [ ] The phases change at the memo's Mass; swarms appear (never more than three). The gulp swells for three seconds, so there is time to reach a stone or an anchor before the pull triples.
-- [ ] A solo fight takes some minutes, not seconds and not an hour; three players is quicker but still a fight. Anything wildly off is a balance note.
-- [ ] The ship is drawn toward it without tumbling wildly (a slow turn is fine); crew aboard are not pulled off the deck; a parked ship is not thrown.
-- [ ] A dormant Vessel does not touch it.
-
-<sub>Already covered by automated pack tests: `pull_nothing_when_dormant`, `dormancy_keeps_state_and_wake_restores`, `start_mass_counts_players_within_48`, `pull_pure_rules`, `pull_item_gains_accel`, `pull_on_player_factors`, `weapons_do_nothing_kill_works`, `horizon_eats_and_feeds`, `horizon_hurts_never_kills_and_throws`, `eating_gain_cap_per_window`, `tether_forms_draws_and_drops_mass`, `tether_two_draws_cool_the_anchor`, `tether_breaks_on_leaving_and_loses_progress`, `clot_batted_staggers_and_doubles_draw`, `clot_miss_leaves_goo_and_counts`, `clot_hit_hurts_and_breaks_tether`, `participants_by_swarm_damage_and_presence_rule`, `phases_switch_and_spin_up_spawns_swarms`, `gulp_swells_then_pulls_and_stagger_cancels`, `sable_impulse_function_and_caps`, `sable_ship_near_moves_toward_the_hole_far_does_not`</sub>
-
-## 80. How the Vessel looks and sounds
-
-Check id: `concilium.vessel_looks`
-
-**Steps**
-
-1. Read its research entry ("The Vessel") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You stand at a corner of the pad, 17 blocks from a dormant Vessel. Look at it in daylight and again at night (/time set night), walk round it and see the disc edge-on.
-3. Walk in to wake it and look at it feeding, in spin-up and in collapse (fight a while). The quiescent state is staged by the Draining check below: look at it there.
-4. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a wand. Wake it by walking in and draw from an anchor.
-5. Look at the ribbon in first person, then switch to third person (F5) and look at it from behind and from the side, and from a second player's view.
-6. Next: A lesser hex stands six blocks ahead on the ground where you were (staged here, on real ground: the break carves a crater of about 14 blocks), with a chest of diamonds and a block of obsidian beside it inside the crater radius. You carry a wand and an anchor item (look at it in the hotbar).
-7. Standing where you arrived, run /thaumicconcilium qa vessel ~ ~-1 ~6 breaking and watch the six seconds: with Sable in the pack the hex itself lifts off as a sub-level; use breaking_standin instead of breaking to see the version without Sable (restage first).
-8. Try to wake the Vessel during the sequence (walk up to it), then look at the crater and where the four anchors landed.
-9. Walk onto an anchor (no jump needed), draw from each of the four with the wand, and watch the glyphs and the hovering shard as an anchor is used up, cools and is tethered. Look again at night. Stage it again for a second break.
-10. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with its anchors 8 to 12 blocks round it.
-11. Walk in to wake it and approach slowly, then walk away; stand at the anchors (8 to 12 out).
-12. Check the same near the Vessel while it is still dormant (before you walk in) and, from the Draining check, a quiescent one.
-13. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a wand, a sword, a bow and a shield. Sound on.
-14. Play through a wake, a gulp, a stagger, an anchor cooling and becoming ready, and a horizon throw.
-15. Repeat the wake and the quiescent view with a shader pack (Iris) on, if you use one.
-
-**Expect**
-
-- [ ] A black core with a ring; the accretion haze reads as a tilted disc whose near half passes in front. The sky dims near it while it feeds, and it is readable but not a screen-filler.
-- [ ] Quiescent it is smaller and quiet, with four light ribbons running from the anchors to the hole. The vignette and dim violet bar show only near it.
-- [ ] First person: it starts at the wand hand and ends at the hole. Third person (the harness could not measure it, the body hides it): it still leaves the hand, stays violet rather than washed white, and does not cut through your body strangely. A friend's tether looks the same from outside.
-- [ ] The break: the Vessel shows only its ring and a thin haze while the hex rises into it (2 s), spins up with its runes lit (2 s) and cracks, runes whitening, with beams of white light (1 s). Then it bursts: streaks of light and glyphs fly out, the black closes, four shards tumble out along arcs and the anchors form exactly where they land, with dust and a thud. The Vessel does not wake until they are down. The hex is gone for good.
-- [ ] The blast hurts and throws outward anything within the crater radius, hardest near the middle (armour and Blast Protection help), and nothing beyond it. The crater: carved as a ring spreading from the centre in under two seconds, never at the landing spots first, wider than the farthest anchor (about 14 blocks), a shallow bowl about 4 deep in the middle with a ragged edge and a low mound of the broken material (1 to 2 high) on its rim. Nothing drops from the destroyed blocks, but the chest spills its items; obsidian and tougher blocks are left standing.
-- [ ] The four anchors stand in a rough circle round the hex: about a quarter turn apart and at about the same distance (8 to 12 blocks).
-- [ ] Each anchor is a jagged, tilted piece of the hex itself: the same dark stone with an empty carved rune and a crack, no paint or glow on it; the four of one Vessel differ, and another Vessel shows another set (eight shapes in all). The top is half a block high: you step onto it.
-- [ ] The runes leave the stone as glyphs that rise, sway, flicker and turn as they fade: a steady violet stream at two charges, a sparse one at one charge, only a small orange ember now and then (and smoke, an ember crack) while cooling, quick white glyphs while someone draws.
-- [ ] A small stone shard hovers above each anchor, bobbing and turning slowly like an item on an infusion pedestal, each at its own height and rhythm; it spins faster while tethered, lies on the stone while cooling, rises above your head while you stand there, and the ribbon starts at it. The item reads as a rock with a shard, not a cube.
-- [ ] Inside about 8 blocks the world dims (Darkness); inside about 4 you go blind (Blindness); the anchors stay readable; both end a few seconds after you step back.
-- [ ] A dormant or quiescent Vessel never darkens you. The halo and the edge vignette still show. It feels like a warning, not a punishment.
-- [ ] Every event has a sound and the hum changes with the state; none is harsh, subtitles read sensibly.
-- [ ] With shaders the core and ribbons still draw (this has never been tried).
-
-<sub>Already covered by automated pack tests: `a_vessels_four_anchors_carry_four_distinct_shapes`, `anchor_spokes_form_a_rough_circle`, `break_sequence_lands_four_anchors_on_the_radial_spots`, `interrupted_break_finishes_at_once_on_load`, `sable_break_holds_the_hex_and_leaves_no_sub_level`, `the_burst_carves_a_crater_with_a_rim`, `a_crater_cut_short_is_finished_on_load`, `a_full_hex_never_becomes_a_sink`, `darkness_and_blindness_follow_the_radii_while_active`, `no_darkness_when_dormant_or_subdued`</sub>
-
-## 81. The rite: needing the research and draining the Vessel
-
-Check id: `concilium.vessel_rite_drain`
-
-**Steps**
-
-1. Read its research entry ("Drawing It Out") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You stand five blocks from a quiescent Vessel with its four anchors round it. You have none of the research (the staging reset it) and carry a wand.
-3. Use the wand on one of the four anchors.
-4. Then get Drawing It Out: it needs The Vessel note (subdue a Vessel, or /thaumicconcilium qa research) and Thaumaturge's eldritch research (Unlock Eldritch, which needs the Void Seed). Try again after only one of the two.
-5. Next: You stand five blocks from a quiescent Vessel with its four anchors round it, and have Drawing It Out. Use the wand on an anchor and hold the wand in your hand next to it.
-6. Wait through one unit (about a minute), then up to five. Try the other three anchors with a friend.
-7. Check your warp (thaumonomicon or /thaumaturge warp info) before and after.
-8. Next: You stand five blocks from a quiescent Vessel with its four anchors round it, and have Drawing It Out.
-9. Start a drain with the wand on an anchor, wait half a unit, then put the wand away (or walk away). Save and quit, reload, and go back to the anchor (staging again would rebuild it: do not press Again).
-
-**Expect**
-
-- [ ] Without it the anchor tells you that you do not know how to draw from it and nothing happens, even with only one of the two researches.
-- [ ] Drawing It Out appears in the Thaumic Concilium tab, right of the Hex of Predictability, once its parents are done; it costs warp 3 to learn.
-- [ ] A tether runs from the anchor to the hole. Each full minute the Vessel's charge drops by one of 20 and you gain 1 temporary warp; at every fifth unit 1 normal warp as well. Four anchors together drain it faster; a full drain by one person takes about 20 minutes.
-- [ ] The pace feels like a slow rite you can do between other jobs, not a chore.
-- [ ] The tether lets go at once. The charge and the unit's progress are kept; using the wand again carries on where it was. Nothing runs while nobody drains (no particles, no fibre growth, no goo).
-
-<sub>Already covered by automated pack tests: `drain_needs_the_research`, `each_unit_gives_warp_every_fifth_normal`, `rite_pure_rules`, `pause_and_resume_keep_charge_across_save_and_load`</sub>
-
-## 82. The rite: the world answers, the Taint Seed and the motes
-
-Check id: `concilium.vessel_rite_end`
-
-**Steps**
-
-1. Read its research entry ("Drawing It Out") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You stand five blocks from a quiescent Vessel with its four anchors round it, with a wand and a thaumometer (the pad is only 25 blocks wide, so the ring is cut off at its edge).
-3. Drain for several units with the wand on an anchor. Watch the ring around the Vessel as units pass (fly up and out for a view), and the anchor you are using.
-4. Pause the drain and wait a few minutes.
-5. Next: You stand five blocks from a quiescent Vessel (charge 20, no missed clots) with its four anchors round it, with a wand and a sword; difficulty is easy so the seed can spawn.
-6. Drain it to the end with the wand (about 20 minutes alone, quicker with a friend on the other anchors). Do the same once after a fight where you let several clots land (fight_phases stages one).
-7. Kill the seed and wait a few minutes.
-8. Next: You stand at a corner of the pad, 17 blocks from a dormant Vessel, with a wand, sword, bow, shield and ancient stone.
-9. Subdue it with a friend (both draw or bat clots). Have one more friend who fed the hex stand near for ten seconds, and one who took part log out before the end.
-10. Fill your inventory completely with stone before Mass reaches zero in one run.
-11. Compare motes with each other over a few fights.
-
-**Expect**
-
-- [ ] Taint fibres and a blight spread outward from the Vessel in a ring that widens from about 8 to 24 blocks as units pass; goo spills at the anchor you are using.
-- [ ] As soon as you pause, no new fibre appears, and the blight stops being held by the Vessel (it starts to wither at its own pace).
-- [ ] The spread is dramatic but does not lag the game.
-- [ ] The Vessel is gone; a Taint Seed stands where it hung: a plain one for a clean fight, a Prime Taint Seed from a score of 12 (one point per missed clot, one per 15 goo spills at the anchors), with more health and reserve the higher the score. It lives until you kill it.
-- [ ] When it dies the blight around it withers.
-- [ ] The four anchor shards crumble into rubble particles with a stone-break sound as the last unit drains, and their blocks are gone.
-- [ ] At Mass 0 every participant gets a Primordial Mote in the inventory (dropped at the feet if full), about one in ten gets a second. The player who logged out gets theirs on login. Someone who did nothing gets nothing.
-- [ ] The field notes The Vessel (completed) and Primordial Mote appear.
-
-<sub>Already covered by automated pack tests: `taint_origin_and_pulses_only_while_draining`, `last_unit_leaves_a_plain_seed_and_removes_the_vessel`, `many_missed_clots_leave_a_prime_seed`, `seed_scale_follows_clots_and_goo`, `motes_reach_every_participant_online_full_and_offline`, `second_mote_rolls_at_ten_percent_seeded`</sub>
-
-## 83. The Vessel field notes
-
-Check id: `concilium.field_notes`
-
-**Steps**
-
-1. Read its research entry ("The Vessel") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You have no research (reset) and stand on the ground where you were, with a tamed lesser hex four blocks ahead (staged here: the break carves a crater, so stand on open ground first) and Wrath Cages.
-3. Finish the Hex of Predictability research (the staging cannot grant it without the note appearing early); feed the hex past a quarter of its threshold; let it break; subdue the Vessel; receive a mote.
-4. Open the Thaumic Concilium tab after each and read the new entry, then read all five once more in order.
-
-**Expect**
-
-- [ ] Rifts That Hold arrives with the hex research (warp 1); What It Keeps once a hex you fed passes a quarter; The Vessel appears at the first break and completes at the first subdue; Drawing It Out when its parents are done; Primordial Mote with the first mote.
-- [ ] They sit in one row, right of the hex entry, with the book's lines drawn sensibly. The prose reads as dry notes growing uneasy and the rules are stated plainly.
-
-<sub>Already covered by automated pack tests: `note_one_comes_with_the_hex_research_and_on_login`, `note_two_when_a_hex_you_fed_passes_a_quarter`, `note_three_appears_at_the_break_and_completes_at_the_subdue`, `note_three_completes_on_login_for_a_participant_who_was_away`</sub>
-
-## 84. The Verdant Capital: craft, place, feed and Heartstones
-
-Check id: `concilium.verdant_capital`
-
-**Steps**
-
-1. Read its research entry ("The Green Translation") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You have The Green Translation research and three Verdant Capitals (the infusion itself is covered by the recipe test: it needs the jar node catalyst and the two Botania runes, silverwood and greatwood saplings, gold, quicksilver and a mana diamond). A Subdued Vessel hangs five blocks ahead with its four anchors round it; one lone anchor stands three blocks behind you.
-3. Place a capital on one of the Vessel's anchor shards, then on another block (the grass), then on the lone anchor.
-4. Next: A Verdant Capital stands three blocks ahead on an anchor shard, with a creative Botania mana pool three blocks to its left. You have two sparks, a spreader and a wand of the forest.
-5. Feed the capital with a spark between the pool and it (or with the spreader) and note how long one spreader keeps it fed.
-6. Stop feeding. Wait past the grace (6000 ticks, or lower the config).
-7. Next: A Verdant Capital stands three blocks ahead on an anchor shard (the Heartstone pair and the second player are not staged).
-8. With a Heartstone pair linked, finish the rite with the partner offline (see the Teaser check), then have them log in.
-9. Next: You have the Botania lexicon and the Thaumonomicon, and the research up to The Glade.
-10. Open the Botania lexicon (Misc) and Thaumonomicon: The Green Translation and The Glade.
-
-**Expect**
-
-- [ ] It places only on an anchor shard; on any other block it vanishes (drops back).
-- [ ] Without a Subdued Vessel it refuses.
-- [ ] Broken, it drops itself.
-- [ ] Fed: the star opens, counter-rotates, the beam runs through the centre. One spreader should not keep it fed for long.
-- [ ] Starved: spin slows, sphere darkens; past the grace it unwinds with purple crackles and a unit is refunded.
-- [ ] The partner is counted at the ending and is paid (mote, research) on login.
-- [ ] The lexicon lists the Verdant Capital under Misc and names our tab. The Green Translation states the quarter-per-capital root chance and the endings; The Glade matches.
-
-<sub>Already covered by automated pack tests: `capital_infusion_recipe_is_loaded`, `capital_places_only_on_a_subdued_shard`, `capital_is_a_mana_receiver_and_spark_socket`, `capped_anchor_spends_mana_a_tick_and_gives_no_warp_or_spill`, `starved_capital_pauses_unwinds_refunds_and_shows_its_drive`, `placer_and_heartstone_partner_are_participants`, `offline_partner_counts_and_is_owed_a_mote`, `registry_records_heartstone_ids_on_login`</sub>
-
-## 85. The Verdant Capital: looks, breath and shader packs
-
-Check id: `concilium.capital_looks`
-
-**Steps**
-
-1. Read its research entry ("The Green Translation") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. Shader packs off. You stand three blocks from a Verdant Capital sitting on a Vessel Anchor shard.
-3. Set its state by hand from where you arrived (the capital is at ~ ~1 ~3): /data merge block ~ ~1 ~3 {drive:1b,feedSide:5b} for fed, {drive:0b} for idle, {drive:2b,starvedSince:99999999L} for starved and calm, {drive:2b,starvedSince:-100000L} for starved and angry (the latter half of its grace), {drive:3b} for unwinding. feedSide 2, 3, 4, 5 are north, south, west, east; 1 is from above (a spark).
-4. Watch each state for at least two breaths from two blocks away, from the side and from above, then from five blocks. Go idle, fed, starved calm, starved angry, unwinding (wait ten seconds), then fed again and keep watching for half a minute.
-5. Next: You stand three blocks from a Verdant Capital sitting on an anchor shard.
-6. Watch it across idle, fed, starved, angry, unwinding and fed again; set the states from where you arrived (the capital is at ~ ~1 ~3): /data merge block ~ ~1 ~3 {drive:1b,feedSide:5b} for fed, {drive:0b} for idle, {drive:2b,starvedSince:99999999L} for starved and calm, {drive:2b,starvedSince:-100000L} for starved and angry (the latter half of its grace), {drive:3b} for unwinding. feedSide 2, 3, 4, 5 are north, south, west, east; 1 is from above (a spark).
-7. Next: The render harness cannot load Iris, so this is checked only here. You stand three blocks from a Verdant Capital on an anchor shard. Turn on BSL and repeat the fed and unwinding states from the steps above (set them from where you arrived with /data merge block ~ ~1 ~3 {drive:1b,feedSide:5b} for fed, {drive:3b} for unwinding), by day and by night; then the same under Bliss.
-
-**Expect**
-
-- [ ] The capital is eight small golden tetrahedra (cyan gilding, a little lichen along their edges) hovering over the shard on a faint cyan sphere: each piece is half sunk into the sphere's surface, its centre exactly on it. Four form a triforce pointing up, four one pointing down. From above, idle, it is a six-pointed star.
-- [ ] It breathes in every state: the sphere and the pieces swell a little and settle back, never below the size of the state. Idle: slow, even and deep, about five breaths a minute, with a short rest at the top and a longer one at the bottom; a very faint rocking of the pieces and shiver of the whole thing that is strongest at the top of the breath and gone by the end of the rest.
-- [ ] Fed: a little wider, the two triforces turning opposite ways (one turn in six seconds), a green-white beam from the fed side through the exact centre of the sphere, its pulses flowing inward. The breath is exact box breathing: four seconds in, four held, four out, four held.
-- [ ] Starved, calm: the ray fades, the star returns to its idle size and slows to a crawl, the sphere dims half way to black with a violet rim. It breathes like uneasy rest, about 13 a minute, a little uneven, with a long slow sigh now and then.
-- [ ] Starved, angry (the latter half of the grace): within a few seconds the breath turns deep and hard, about 16 a minute: a full inhale, a short sharp exhale, then a half-second pause.
-- [ ] Unwinding: the star draws in, the rings reverse briefly then stop on a star alignment, and the six waist pieces leave their triforces: each loops over the equator and back, one after another round the waist, turning a little about its own axis one way above the equator and the other way below, while the two pole pieces keep spinning opposite ways. The star then draws in further. The sphere is a practically jet-black orb with a dark violet rim (the Vessel's colours). The breath is fast, shallow and ragged, about 43 a minute, with gasps; the pieces tremble and the whole capital jiggles roughly and never quite stops. The beam is violet with its pulses flowing back out, and purple-white crackles jump from the pieces.
-- [ ] Fed again after unwinding or starving: the pieces return to their triforces, the star opens, and it takes one sigh of relief: a double inhale to its fullest and one long exhale (about ten seconds), then box breathing.
-- [ ] The pieces never touch or pass through one another, in any state or while changing state, and the whole star stays inside its block.
-- [ ] In the inventory and in the hand the item is the closed star (the eight pieces joined into two interlocked triforces), still, in a faint cyan sphere.
-- [ ] Calm and slow when fed or idle, anger in the latter half of the grace, ragged panic when unwinding, one sigh of relief when fed again.
-- [ ] At full compaction the pieces cross the equator and pirouette; the orb is near black with a faint violet rim.
-- [ ] The gold pieces are lit and shadowed like any block and cast shadows; with a labPBR pack the gold shines and the lichen does not.
-- [ ] The sphere is a faint translucent glow round the pieces, not an opaque disc; dark with a violet rim when unwinding. Its shadow, if the pack casts one, may be a disc: say if that is distracting.
-- [ ] The ray is bright (it should glow or bloom like a beacon beam), with its cleats still visible.
-- [ ] Each crackle keeps its white core and violet fringe. The dark outline round it may be softer than without shaders, but it must darken, not brighten or tint, what is behind it.
-
-<sub>Already covered by automated pack tests: `capital_update_tag_carries_drive_side_and_time`, `capital_motion_keeps_to_its_proven_bounds`</sub>
-
-## 86. The Vessel endings: tiers, finale, saving and a second player
-
-Check id: `concilium.endings`
-
-**Steps**
-
-1. Read its research entry ("The Green Translation") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You are staged where you stand and the tier 4 ending (four capitals) has been started: you are moved to the crater's edge. Tier 3: press Again at a new spot and run /thaumicconcilium qa finale 3 instead of the staged one. Tiers 0 to 2 need a played rite (the command takes 3 or 4 only).
-3. Run the rite at 0, 1, 2, 3 and 4 capitals and compare the endings.
-4. Next: You are staged where you stand: open flat ground, difficulty easy. Set your shader pack and start your own recorder first (the game does not film itself).
-5. Tick this box, then claim a reward: the first runs the tier 4 ending (four capitals), the second tier 3 (three). The crater is cut under your feet and you are moved to its edge; the rite is on its last unit and finishes at once.
-6. Fly or walk around by hand while the real ending plays: the swell, the dark, the wisp and the burst, the grove spreading, the trees growing, three to five wild Taint Seeds eaten by roots in the background.
-7. Next: You are staged where you stand and the tier 4 ending has been started (you are moved to the crater edge). Watch it from outside; to see it from inside the swollen Vessel, press Again and walk into the crater at once. Use a second player over LAN if you can.
-8. Also run the ending at tiers 0 to 2 (played rite) and at 3 (/thaumicconcilium qa finale 3).
-9. Next: You are staged where you stand and the tier 4 ending has been started: you are moved to the crater's edge.
-10. Save and quit mid-finale and mid-painting; reload. (Mid-rite: the Vessel rite checks stage a rite.) Press Again to run it once more.
-11. Next: Host from your game and have a friend join first, standing nearby, then press Again: the tier 4 ending starts where you stand and you are moved to the crater's edge.
-
-**Expect**
-
-- [ ] Taint pulses run in full at every tier, including a rite run only by capitals.
-- [ ] Tier 0: an accelerated seed and its children spread past the crater. Tier 1: a bound seed, taint held near the rim. Tier 2: a seed that starves. Tiers 3 and 4: no seed at the centre.
-- [ ] Second mote chances rise with tier; tier 4 removes permanent warp (3 solo, 1 with a partner), once per Vessel.
-- [ ] Research The Glade arrives for every tier 3 and 4 participant, online and on next login; none at tiers 0 to 2.
-- [ ] The real finale, painter, growth and roots run as in a played rite (the tier 4 grove is 70 or more blocks across: give it about 2 to 3 minutes), with the seeded Taint Seeds strangled by roots after the light returns.
-- [ ] Tier 3 differs only in three capitals and about three in four seeds rooted.
-- [ ] Tiers 0 to 2: about 8 s of full Blindness and Darkness inside; nothing outside; no light, no flash.
-- [ ] Tiers 3 and 4 inside: dark while the crater is painted, then a shadowy view with a faint wisp from the pond, pulsing and bursting. Outside: the Vessel shifts violet to cyan, then a white-out of 1 to 2 s. Insiders see before outsiders.
-- [ ] Sight returns well before the roots begin (about 20 s). Logging out or reloading mid-finale ends the Vessel at once and sight returns.
-- [ ] All three resume (the finale ends at once with sight returned, by design).
-- [ ] Capital animation syncs, flash and blindness are per player, the Glade note arrives, roots show.
-
-<sub>Already covered by automated pack tests: `pulses_are_full_at_every_capital_count`, `mixed_rite_finishes_records_the_capital_count_and_drops_the_capitals`, `tier0_accelerated_seed_and_children`, `tier1_bound_spreads_to_the_rim_and_no_further`, `tier2_starving_seed_has_no_reserve`, `tiers_3_and_4_doomed_seed_has_no_reserve_and_a_grove_job`, `tier4_warp_three_solo_one_each_for_a_pair`, `tiers_3_and_4_grant_the_glade_to_every_participant_tiers_0_to_2_do_not`, `an_offline_participant_gets_the_glade_on_login`, `staging_finishes_a_tier_4_rite_and_seeds_the_grove`, `staging_finishes_a_tier_3_rite_and_seeds_the_grove`, `tier0_blinds_for_8_seconds_without_light_or_flash`, `tier1_blinds_for_8_seconds_without_light_or_flash`, `tier2_blinds_for_8_seconds_without_light_or_flash`, `tier3_paints_the_crater_under_cover`, `tier4_roots_wait_for_sight_after_the_painted_crater`, `unfinished_crater_collapses_at_the_timeout`, `a_vessel_loaded_in_dying_ends_at_once_and_returns_sight`, `buffer_placer_drive_timer_and_progress_survive_save_and_load`, `aftermath_survives_save_and_load`, `job_resumes_after_save_and_load`, `a_strangle_survives_a_save_and_a_load`, `seed_death_skips_a_missing_seed_and_resumes_after_load`, `capital_update_tag_carries_drive_side_and_time`</sub>
-
-## 87. Roots and the grove strangle Taint Seeds
-
-Check id: `concilium.grove_roots`
-
-**Steps**
-
-1. Read its research entry ("The Glade") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. You are staged where you stand and the tier 3 ending (three capitals) has been started, with wild Taint Seeds seeded in the grove. Press Again somewhere else and run /thaumicconcilium qa finale 4 for tier 4.
-3. Watch the seeds in the fight and in the grove.
-4. Next: A Taint Seed six blocks ahead is already being killed by the grove (twelve seconds, the roots break the ground within three). Watch from where you stand; press Again to replay it, and fly out to about 32 blocks before pressing Again to watch it from far away.
-5. For the real thing, finish a rite with three or four Verdant Capitals and wait at the crater until the grove has finished spreading (see the Teaser check).
-
-**Expect**
-
-- [ ] Seeds are strangled at about 0/25/50/75/100 percent by capital count; at tier 4 every seed in the grove is rooted. At most 3 sequences at once nearby.
-- [ ] Eight roots break the ground in a ring and arch over the seed within three seconds; the seed lashes five times, faster each time, with its own tentacle sound, and the roots flinch and tighten; six clusters of leaves burst out one after another; the seed dies, a column of green-gold motes rises, and the whole mound sinks into the ground.
-- [ ] In the real ending the seed cannot be killed early, its column turns to grove and the mana pond appears within a second of the mound sinking.
-- [ ] From 32 blocks the roots and the mote column can be made out. Say if this should read more strongly at a distance.
-- [ ] The timing feels right: not rushed, not dragging; the seed's own death flash under the leaves is not distracting.
-- [ ] With BSL and with Bliss (QA only, no harness): roots and leaves are lit and shadowed, the motes show.
-
-<sub>Already covered by automated pack tests: `root_chance_by_capitals_and_the_overlap_rule`, `tier4_roots_every_seed_in_the_grove`, `tier3_roots_about_three_in_four`, `no_more_than_the_cap_play_at_once_near_each_other`, `grove_kills_the_seed_over_twelve_seconds_then_paints_its_column`, `seed_death_skips_a_missing_seed_and_resumes_after_load`, `doomed_seed_dies_when_the_last_ring_closes`</sub>
-
-## 88. The mana pond: surface, mound and mana draw
-
-Check id: `concilium.mana_pond`
-
-**Steps**
-
-1. Read its research entry ("The Glade") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. Shader packs off. A sheet of mana pond is sunk into the ground in front of you (7 by 5 blocks). Look at it; for the pond of a tier 3 or 4 grove, look at it in the grove checks as well.
-3. Watch it for half a minute by day, then /time set midnight.
-4. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground at least 6 blocks deep: stand on open ground first). Wait a minute.
-5. Look at the pool in the middle of the hollow from the rim, from the crater floor beside it and from above. Press Again two or three times in different places.
-6. Next: The render harness cannot load Iris, so this is checked only here. A sheet of mana pond is sunk into the ground in front of you. Turn on BSL and look at it by day and at night; then the same under Bliss, Noble, Revelation and Solas.
-7. Next: A tier 3 grove of radius 12 with its mana pond is painted where you stand (staged here, on real ground), with a Botania mana pool, a spreader and a bucket.
-8. Place the mana pool or hold the spreader touching a pond block; check the water by bucket and walking in.
-
-**Expect**
-
-- [ ] A still, pale blue surface that reads as one sheet of water: thin veins of light wander across it and run over block borders, with paler and deeper zones several blocks wide. No pattern repeats from block to block and nothing drifts in one direction.
-- [ ] It moves slowly (the whole picture comes round in 16 seconds) and never jumps.
-- [ ] Sparkles are rare: two or three small stars rise from one spot, then nothing for 6 to 14 seconds. Now and then a single faint glint shows on a vein.
-- [ ] It glows at night (light level 12).
-- [ ] Say what you would turn up or down: the zones, the veins and the sparkle events are separate dials.
-- [ ] 13 blocks of mana at one height in a basin of Botania livingrock: a low outcrop one block above the crater floor, the water level with its top, no side of the water open.
-- [ ] The pool is round-ish and varies from crater to crater (the roundest shape is the commonest, a third of them, the others a little longer); the rock rim is wider and uneven, mostly 2 to 3 blocks, with slabs and stairs weathering its outline.
-- [ ] Moss and cracks creep up from the grass: mossy and cracked livingrock bricks, moss carpet, moss blocks and tongues of turf are densest where the stone meets the grass and thin out toward the water; none touch the water. Small plants grow on the lower slope and beside the stone.
-- [ ] No sapling or tree stands on the mound.
-- [ ] Say if it reads too tidy or too mossy: rim width, the shares of stairs, slabs, bricks and moss are separate dials.
-- [ ] The surface shows on all 13 blocks, pale blue and translucent: not black, not invisible, no missing tile, not replaced by the pack's own water.
-- [ ] The veins still run across block borders (no grid) and still move (the texture animates); nothing flickers from 30 blocks away.
-- [ ] It glows at night and lights the ground round it; the rising sparkles show.
-- [ ] Name any pack where one of these fails.
-- [ ] The water does not flow, cannot be bucketed, does not push.
-- [ ] At tier 4 the pond starts with 1,000 mana per point of the rite's burden (about 0.34 to 0.6 M) from the moment it stands; tier 3 by its chunks and nodes.
-- [ ] A touching pool or held spreader draws mana; past the residual it drains vis from grove nodes, then breaks the weakest node into a rift that spreads taint and pushes the grove back. Only a held spreader draws; nothing otherwise.
-
-<sub>Already covered by automated pack tests: `pond_is_placed_at_tier_3_and_4_and_not_without_botania`, `pond_shape_is_a_rough_circle_of_13`, `pond_is_level_in_a_livingrock_mound`, `pond_mound_rule_ring_rim_and_edge_stones`, `fluid_does_not_flow_and_cannot_be_bucketed`, `residual_is_sized_by_chunks_and_nodes`, `draws_past_the_residual_drain_node_vis_fullest_first`, `overdraw_breaks_the_weakest_node_into_a_rift_each_step`, `rift_size_scales_with_node_capacity_within_the_clamp`, `spreader_beside_the_pond_fills_from_the_ledger`, `pool_beside_the_pond_gets_nothing`, `nothing_runs_without_draws`, `a_tier_four_pond_is_sized_by_the_burden`</sub>
-
-## 89. The grove: biome, flora, ripple and airships
-
-Check id: `concilium.grove_world`
-
-**Steps**
-
-1. Read its research entry ("The Glade") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. A tier 4 grove of radius 70 is being painted where you stand (staged here, on real ground: stand on open ground first). Watch for a few minutes, then press Again elsewhere and run /thaumicconcilium qa grove 3 12; or watch a real ending.
-3. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground: stand on open ground first).
-4. Walk the grove after painting; look in shade for mushrooms.
-5. Next: You are staged where you stand (open ground) and the tier 4 ending has been started: you are moved to the crater's lip. Open F3 and look at the server tick time while it grows, then watch it again from about 60 blocks out (press Again for a second run).
-6. Once, go far away (past your view distance) while it grows, and come back.
-7. Next: A tier 4 grove of radius 70 is being painted where you stand (staged here, on real ground).
-8. Fly a Sable airship over the grove and crater while it paints (the airship is not staged).
-
-**Expect**
-
-- [ ] The grove biome shows (sky, colours, magical forest spawns); radius 70 to 120 at tier 4 (by the rite's burden), about the crater plus 2 at tier 3.
-- [ ] Taint does not restore over it; nodes inside do not drift to the taint.
-- [ ] Botania flowers, double flowers, mushrooms in shade, meadow flowers, grass and fern, Thaumaturge flora and mana pods; about one node a chunk at most.
-- [ ] Without Dynamic Trees or Botania: no breakage, the pure ending.
-- [ ] The meadow spreads outward at one steady speed (a ring every 4 s); the trees rise a little behind it in small steps, never popping in whole; the whole forest stands about 2 to 3 minutes after sight returns.
-- [ ] Leaves never drop and regrow while trees grow (no 'seasons').
-- [ ] No lasting stutter. One short hitch the first time a node or hero is placed in a session is known (a one-time warm-up).
-- [ ] Trees nobody could see are simply grown when you come back.
-- [ ] The airship is unharmed by the painter; no hitch while the grove paints; idle cost nil afterwards.
-
-<sub>Already covered by automated pack tests: `tier3_paints_grove_hollow_and_bare_pond`, `tier4_soil_and_step_timing`, `tainted_column_decays_then_paints_and_restore_returns_grove`, `pure_node_leaves_grove_as_grove`, `flora_rules_plan_and_job_record`, `tier4_flora_counts_saplings_landmarks_and_bare_pond`, `tier3_without_botania_has_landmark_and_two_plus_one_saplings`, `saplings_are_thaumaturge_blocks_without_dynamic_trees`, `shade_mushrooms_under_a_roof_and_nodes_at_most_one_per_chunk`, `a_full_size_grove_paints_its_hill`, `an_unloaded_waiting_chunk_never_blocks_a_loaded_one`, `a_finale_tree_grows_in_small_steps_then_on_to_its_cap`, `plot_chunks_are_skipped_and_a_plot_hex_gets_no_job`, `finished_jobs_and_empty_levels_cost_nothing`</sub>
-
-## 90. The grove's trees: growth, seeds and decay
-
-Check id: `concilium.grove_trees`
-
-**Steps**
-
-1. Read its research entry ("The Glade") and its recipe pages: judge clarity, typos, and whether it explains the feature.
-2. A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground: stand on open ground first), with an axe in your hand slot.
-3. Stay in the finished grove for a game day; chop a landmark and let it fall; /thaumicconcilium qa landmark false 0 0 ~ ~ ~4 shows a variant.
-4. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground). You carry two greatwood saplings.
-5. In the finished grove, /tick sprint 72000 (three game days), then look again.
-6. Plant a greatwood seed in the grove and one outside it; /tick sprint 72000 again.
-7. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground).
-8. Break leaves of a grove tree until seeds drop; leave some on the ground for a few minutes; pick others up.
-9. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground), with an axe and two spreaders.
-10. Watch the grove's trees over a game day (/tick sprint 24000): leaves, twigs.
-11. Chop one tree down; then drain the pond completely (spreaders) and watch another day.
-12. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground), with an axe.
-13. Look at a grove tree's bark, leaves and sapling up close; point Jade at them.
-14. Chop one: check the drops. With Sable Trees, watch it fall. Fly away until Voxy draws the grove as far terrain.
-15. Next: A tier 3 grove of radius 12 is painted where you stand (staged here, on real ground), with wheat seeds and saplings.
-16. Plant wheat and saplings inside and outside the grove; wait.
-
-**Expect**
-
-- [ ] Landmarks grow in visible stages, dense apex at the centre, small saplings at the edge; young landmarks mature a stage a game day.
-- [ ] All 8 greatwoods and 10 silverwoods look right, fall and drop like ordinary Dynamic Trees; silverwood trunks fatten toward 3.
-- [ ] Heroes keep growing toward 40; the hill's trees grow to their caps (26 beside the heroes, never under 19 at the edge), on the same shapes, never off them.
-- [ ] The seed planted in the grove grows into a grove greatwood that stops at 19; the one outside is an ordinary Thaumaturge greatwood.
-- [ ] Seeds left lying plant themselves and grow as grove trees (the hill's caps).
-- [ ] Picked-up seeds are plain Thaumaturge seeds: they stack with ordinary ones and grow ordinary trees outside a grove.
-- [ ] With mana in the pond, no leaf drops and no twig rots in the grove.
-- [ ] A chopped tree's leaves still clear. Once the pond is empty and no node is left, leaves and twigs decay as anywhere else.
-- [ ] Bark, rings, leaves and saplings look like Thaumaturge's greatwood and silverwood (leaves take the grove's magical forest tint, as Thaumaturge's own do there).
-- [ ] Jade names them Greatwood/Silverwood Tree, Leaves, Sapling. Drops are Thaumaturge's logs, sticks and seeds.
-- [ ] Falling with Sable Trees and far rendering with Voxy behave as for other Dynamic Trees trees.
-- [ ] Crops and trees inside outgrow those outside by about a quarter.
-
-<sub>Already covered by automated pack tests: `every_landmark_variant_grows_in_stages_to_the_one_shot_tree`, `landmark_entries_follow_the_falloff_the_gates_and_the_day`, `saplings_become_trees_by_bounded_pulses`, `every_landmark_variant_is_a_valid_living_tree`, `twig_leaves_survive_random_ticks_and_growth_oak`, `natural_growth_follows_the_template_to_the_cap`, `a_finale_tree_grows_in_small_steps_then_on_to_its_cap`, `thaumaturge_saplings_in_a_grove_become_glade_trees`, `natural_growth_of_each_species_reaches_its_class_height`, `a_finale_trees_own_seeds_plant_its_lineage`, `a_living_grove_keeps_its_leaves_and_twigs`, `the_grove_families_and_species_exist_with_the_deeper_signal`, `template_sets_are_whole_parent_closed_and_in_the_signal_depth`, `crops_in_the_grove_grow_a_quarter_faster`, `trees_in_the_grove_get_the_extra_step_by_mixin`</sub>
-
-## 91. The Gem of Rifts: use, casts and held look
+## 80. The Gem of Rifts: use, casts and held look
 
 Check id: `concilium.rift_gem`
 
@@ -2000,7 +1638,7 @@ Check id: `concilium.rift_gem`
 
 <sub>Already covered by automated pack tests: `gem_recipes`, `interdimensional_rift_life`, `terra_gem_crafting`</sub>
 
-## 92. Terra cast gem
+## 81. Terra cast gem
 
 Check id: `concilium.terra_gem`
 
@@ -2018,7 +1656,7 @@ Check id: `concilium.terra_gem`
 
 <sub>Already covered by automated pack tests: `terra_gem_absorbs`</sub>
 
-## 93. The Causal Bouillon: crossing in and out
+## 82. The Causal Bouillon: crossing in and out
 
 Check id: `concilium.subspace`
 
@@ -2044,7 +1682,7 @@ Check id: `concilium.subspace`
 
 <sub>Already covered by automated pack tests: `bouillon_data`, `subspace_landing`, `subspace_crossing`, `subspace_maths`</sub>
 
-## 94. The Brightest One
+## 83. The Brightest One
 
 Check id: `concilium.brightest_one`
 
@@ -2079,7 +1717,7 @@ Check id: `concilium.brightest_one`
 
 <sub>Already covered by automated pack tests: `brightest_chained_rift_summon`, `brightest_save_load`, `brightest_attacks_ignis`, `brightest_attacks_aer`, `brightest_attacks_vacuos`, `brightest_attacks_tenebrae`, `brightest_shadowbeam_and_ember`, `brightest_ignores_damage`, `brightest_short_circuit_and_death`, `brightest_peaceful_despawn`</sub>
 
-## 95. Protobody: look, infusion and shattering in the void
+## 84. Protobody: look, infusion and shattering in the void
 
 Check id: `concilium.protobody`
 
@@ -2109,7 +1747,7 @@ Check id: `concilium.protobody`
 
 <sub>Already covered by automated pack tests: `protobody_drop_becomes_custom_entity`, `protobody_recipe_and_polishment_load`, `infusion_recipes_match`, `protobody_item_shatters_only_below_the_void_line`</sub>
 
-## 96. Protolimbs and Solid Void
+## 85. Protolimbs and Solid Void
 
 Check id: `concilium.protolimbs`
 
@@ -2138,7 +1776,7 @@ Check id: `concilium.protolimbs`
 
 <sub>Already covered by automated pack tests: `protolimb_touch_counts_and_grants_solid_void_once`, `protolimb_drifts_and_keeps_away_from_a_player`, `peaceful_does_not_remove_a_protolimb`, `protolimb_is_banned_from_creature_infusion_and_not_hostile`, `wand_trick_needs_depth_and_six_limbs`, `solid_void_block_numbers_and_drop`</sub>
 
-## 97. Sin pylon auras: wrath, envy, lust and pride
+## 86. Sin pylon auras: wrath, envy, lust and pride
 
 Check id: `concilium.sin_auras_creatures`
 
@@ -2160,7 +1798,7 @@ Check id: `concilium.sin_auras_creatures`
 
 <sub>Already covered by automated pack tests: `sin_table_binds_and_research_loads`, `ira_gives_a_zombie_a_target`, `invidia_disarms_mobs_not_players`, `luxuria_resets_cooldown_not_babies`, `superbia_pushes_as_the_original_within_32`</sub>
 
-## 98. Sin pylon auras: gluttony, sloth and the Nether's heat
+## 87. Sin pylon auras: gluttony, sloth and the Nether's heat
 
 Check id: `concilium.sin_auras_players`
 
@@ -2178,6 +1816,27 @@ Check id: `concilium.sin_auras_players`
 - [ ] Infernum: within a moment the raw iron becomes iron ingots, the cobblestone stone, the log charcoal, each stack keeping its count; the diamond is untouched.
 
 <sub>Already covered by automated pack tests: `gula_feeds_players`, `desidia_prolongs_but_keeps_infinite`, `smelt_keeps_the_count`</sub>
+
+## 88. Concilium sounds
+
+Check id: `concilium.concilium_sounds`
+
+**Steps**
+
+1. Turn on subtitles (Options, Accessibility). The kit gives you a Flesh Crucible, spawn eggs, the Gem of Rifts, a Terra-cast Gem, a Destabilized Crystal, a Red Powered Mind and the plain QA wand.
+2. Place the Flesh Crucible, fill it (/thaumicconcilium qa flesh 10, then smelt a Mad Thaumaturge in it) and stand a few blocks away: listen for a few seconds.
+3. Spawn a Crimson Pontifex (spawn egg) in survival and fight it until it opens a Lesser Crimson Portal; stay near the portal until it sends cultists.
+4. Spawn a Crimson Ranger and let it shoot at you. Cast the Positive Burst focus from the wand.
+5. Hold the Gem of Rifts (hold the use key) to open a rift, and stay near it for 30 seconds. Use the Terra-cast Gem on a block.
+6. Place the Red Powered Mind block and the Destabilized Crystal, then walk on them, break them and place them again.
+
+**Expect**
+
+- [ ] The Flesh Crucible bubbles now and then while it holds flesh essentia, and is silent when empty.
+- [ ] The Pontifex opening a portal makes a wand-fail sound, and each portal sending a cultist (or the boss) makes it too.
+- [ ] The Ranger's shot and the Positive Burst cast both make the ice crackle sound.
+- [ ] The Gem of Rifts rift hums (an evil portal whisper) at once and about every 15 seconds; both gems zap when used.
+- [ ] The Red Powered Mind step and break sounds are the wet gore squelch and the Destabilized Crystal's are the crystal chime. Nothing above is silent, and subtitles show for each.
 
 ---
 Report each check with the [QA report form](../../../issues/new?template=qa-report.yml) (chapter `concilium`).

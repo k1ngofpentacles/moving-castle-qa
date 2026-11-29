@@ -6,11 +6,12 @@ Minecraft **1.21.1**, NeoForge **21.1.265**. Install every mod below (Prism Laun
 
 | Mod | File in the tested pack | Download |
 |---|---|---|
-| Aspect Interpreter | `aspect_interpreter-1.11.1-neoforge-1.21.1-1.11.1.jar` | [releases](https://github.com/k1ngofpentacles/aspect-interpreter/releases) |
-| Forbidden Magic (Thaumaturge) | `forbiddenmagic-2.0.3-thaumaturge.0.2.5-neoforge-1.21.1-2.0.3-thaumaturge.0.2.5.jar` | [releases](https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge/releases) |
-| Gadomancy | `gadomancy-0.16.1-neoforge-1.21.1-0.16.1.jar` | [releases](https://github.com/k1ngofpentacles/gadomancy/releases) |
-| Thaumic Concilium | `thaumicconcilium-0.21.2-neoforge-1.21.1-0.21.2.jar` | [releases](https://github.com/k1ngofpentacles/thaumic-concilium/releases) |
-| Thaumic Horizons | `thaumichorizons-0.11.11-neoforge-1.21.1-0.11.11.jar` | [releases](https://github.com/k1ngofpentacles/thaumic-horizons/releases) |
+| Aspect Interpreter | `aspect_interpreter-1.11.2-neoforge-1.21.1-1.11.2.jar` | [releases](https://github.com/k1ngofpentacles/aspect-interpreter/releases) |
+| Forbidden Magic (Thaumaturge) | `forbiddenmagic-2.0.3-thaumaturge.0.2.7-neoforge-1.21.1-2.0.3-thaumaturge.0.2.7.jar` | [releases](https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge/releases) |
+| Gadomancy | `gadomancy-0.16.2-neoforge-1.21.1-0.16.2.jar` | [releases](https://github.com/k1ngofpentacles/gadomancy/releases) |
+| Thaumic Bases | `thaumicbases-0.4.2-neoforge-1.21.1-0.4.2.jar` | [releases](https://github.com/k1ngofpentacles/thaumic-bases/releases) |
+| Thaumic Concilium | `thaumicconcilium-0.26.3-neoforge-1.21.1-0.26.3.jar` | [releases](https://github.com/k1ngofpentacles/thaumic-concilium/releases) |
+| Thaumic Horizons | `thaumichorizons-0.11.14-neoforge-1.21.1-0.11.14.jar` | [releases](https://github.com/k1ngofpentacles/thaumic-horizons/releases) |
 
 ## Other mods without launcher metadata
 

@@ -13,6 +13,7 @@ body:
         - forbidden_magic
         - gadomancy
         - horizons
+        - thaumic_bases
     validations:
       required: true
   - type: input

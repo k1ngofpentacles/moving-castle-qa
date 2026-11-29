@@ -1,6 +1,6 @@
 # QA: Forbidden Magic
 
-Chapter id `forbidden_magic`, 16 checks. In game this is the FTB Quests chapter **QA: Forbidden Magic**; each check there has a green "Set up this check" line that builds its test site.
+Chapter id `forbidden_magic`, 17 checks. In game this is the FTB Quests chapter **QA: Forbidden Magic**; each check there has a green "Set up this check" line that builds its test site.
 
 ## 1. The Apocrypha tab, its text and what stays hidden
 
@@ -76,7 +76,21 @@ Check id: `forbidden_magic.enchant`
 
 <sub>Already covered by automated pack tests: `enchantment_infusions_work`</sub>
 
-## 5. Wrath Cage with tubes and jars
+## 5. Forbidden Magic sounds
+
+Check id: `forbidden_magic.sounds`
+
+**Steps**
+
+1. You hold a Chameleon Pickaxe with Fiery Core III, with a row of iron and gold ore ahead. Mine the ores until some drop clusters.
+2. Crouch and right-click with the pickaxe to cycle its form.
+
+**Expect**
+
+- [ ] Each ore that drops a cluster makes a quiet, low experience-orb chime; ores that drop raw ore make none.
+- [ ] Cycling the form makes a quiet, low magical fizzle (the wand-fail sound), not a quill scratch.
+
+## 6. Wrath Cage with tubes and jars
 
 Check id: `forbidden_magic.wrath_cage`
 
@@ -91,7 +105,7 @@ Check id: `forbidden_magic.wrath_cage`
 
 <sub>Already covered by automated pack tests: `wrath_cage_takes_essentia`</sub>
 
-## 6. Tainted imprints in the Wrath Cage
+## 7. Tainted imprints in the Wrath Cage
 
 Check id: `forbidden_magic.tainted_imprints`
 
@@ -110,7 +124,7 @@ Check id: `forbidden_magic.tainted_imprints`
 
 <sub>Already covered by automated pack tests: `fork_kill_imprints_tainted_pig`, `cage_spawns_a_tainted_pig`, `tainted_pseudo_ids_resolve`</sub>
 
-## 7. Euclidaisy
+## 8. Euclidaisy
 
 Check id: `forbidden_magic.euclidaisy`
 
@@ -129,7 +143,7 @@ Check id: `forbidden_magic.euclidaisy`
 
 <sub>Already covered by automated pack tests: `content_present`</sub>
 
-## 8. Whisperweed
+## 9. Whisperweed
 
 Check id: `forbidden_magic.whisperweed`
 
@@ -143,7 +157,7 @@ Check id: `forbidden_magic.whisperweed`
 - [ ] All three forms place and render; it grants aspect knowledge to players in range while it has mana; the overlay matches the real radius.
 - [ ] Its recipe uses a curio of knowledge and shows in the book.
 
-## 9. Tainthistle
+## 10. Tainthistle
 
 Check id: `forbidden_magic.tainthistle`
 
@@ -157,7 +171,7 @@ Check id: `forbidden_magic.tainthistle`
 - [ ] All three forms place and render; the flux around it is drained up to depth 8 and mana is spent; with no mana it stops.
 - [ ] The radius overlay shows in the wand HUD.
 
-## 10. Bloodthorn
+## 11. Bloodthorn
 
 Check id: `forbidden_magic.bloodthorn`
 
@@ -175,7 +189,7 @@ Check id: `forbidden_magic.bloodthorn`
 
 <sub>Already covered by automated pack tests: `bloodthorn`</sub>
 
-## 11. Blood rod, staff vis and the Alchemical cap
+## 12. Blood rod, staff vis and the Alchemical cap
 
 Check id: `forbidden_magic.blood_rod`
 
@@ -195,7 +209,7 @@ Check id: `forbidden_magic.blood_rod`
 
 <sub>Already covered by automated pack tests: `blood_rod_drain_and_recharge`, `content_present`</sub>
 
-## 12. Eldritch Blood Orb: binding and filling
+## 13. Eldritch Blood Orb: binding and filling
 
 Check id: `forbidden_magic.eldritch_orb`
 
@@ -212,7 +226,7 @@ Check id: `forbidden_magic.eldritch_orb`
 
 <sub>Already covered by automated pack tests: `content_present`</sub>
 
-## 13. Rapier of the Strix
+## 14. Rapier of the Strix
 
 Check id: `forbidden_magic.rapier`
 
@@ -229,7 +243,7 @@ Check id: `forbidden_magic.rapier`
 
 <sub>Already covered by automated pack tests: `rapier_and_dragonslayer`</sub>
 
-## 14. Bloodwell, Boundwell and the Blood Seal
+## 15. Bloodwell, Boundwell and the Blood Seal
 
 Check id: `forbidden_magic.wells_seal`
 
@@ -248,7 +262,7 @@ Check id: `forbidden_magic.wells_seal`
 
 <sub>Already covered by automated pack tests: `content_present`, `blood_seal_caps_the_network`</sub>
 
-## 15. Ritual of Sanity
+## 16. Ritual of Sanity
 
 Check id: `forbidden_magic.ritual_sanity`
 
@@ -264,7 +278,7 @@ Check id: `forbidden_magic.ritual_sanity`
 
 <sub>Already covered by automated pack tests: `content_present`</sub>
 
-## 16. Dragonslayer and Dragonwrack (creative only)
+## 17. Dragonslayer and Dragonwrack (creative only)
 
 Check id: `forbidden_magic.dragon_items`
 
